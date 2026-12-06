@@ -1,0 +1,2962 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Profanity Filter — Development Lab</title><style>
+:root{--bg:#f3f5f7;--paper:#fff;--ink:#182333;--muted:#637183;--line:#dfe5ec;--accent:#235a8e;--accentbg:#e9f1f8;--side:#122236;--sideink:#d8e5f1;--green:#28785d;--amber:#936023;--shadow:0 2px 10px #192e4810;--r:13px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:3px}button{cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:var(--paper);color:var(--ink);font-weight:600}button:hover{border-color:var(--accent);color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.small{font-size:13px;padding:6px 10px}button.danger{color:#a83939}a{color:var(--accent);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}input,textarea,select{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:9px 10px;max-width:100%;width:100%}input[type=checkbox],input[type=radio]{width:auto;accent-color:var(--accent);margin:0;flex-shrink:0}textarea{min-height:100px;resize:vertical}label{display:block;font-weight:600}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(26px,4.5vw,38px);line-height:1.15;letter-spacing:-.045em}h2{font-size:24px;letter-spacing:-.035em;line-height:1.25}h3{font-size:16px;letter-spacing:-.015em}h4{font-size:14px}p+ p{margin-top:10px}.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:var(--muted)}.shell{display:grid;grid-template-columns:254px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--side);color:var(--sideink);padding:26px 17px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;gap:10px;align-items:center;padding:0 8px 23px;border-bottom:1px solid #ffffff20}.logo{background:#dbeaf8;color:#1e4a75;border-radius:10px;display:grid;place-items:center;width:38px;height:38px;font-size:19px;font-weight:800;flex-shrink:0}.brand strong{display:block;color:white;font-size:16px}.brand small{color:#a0b5cb;font-size:11px}.navlabel{font-size:10px;text-transform:uppercase;letter-spacing:.13em;color:#93a9c0;margin:22px 9px 8px}.nav{display:grid;gap:3px}.nav button{width:100%;border:0;text-align:left;background:transparent;color:var(--sideink);font-weight:500;display:flex;justify-content:space-between;align-items:center;padding:10px 9px;font-size:13px}.nav button:hover,.nav button.active{background:#2d4560;color:white}.nav small{color:#9fb9d3;font-size:11px}.main{max-width:1500px;width:100%;padding:30px 36px 55px;margin:auto;align-self:start}.topbar{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:26px;flex-wrap:wrap}.topbar .actions,.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pill{display:inline-flex;align-items:center;gap:6px;background:var(--accentbg);color:var(--accent);padding:3px 8px;border-radius:99px;font-size:11px;font-weight:700;white-space:nowrap}.pill.done{color:var(--green);background:#e6f3ec}.pill.warn{color:var(--amber);background:#f7eddb}.pill.neutral{background:var(--bg);color:var(--muted);border:1px solid var(--line)}.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow)}.hero{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(190px,1fr);gap:20px;margin-bottom:20px}.hero h1{margin:7px 0 12px}.hero .lead{max-width:750px;color:var(--muted)}.hero .next{background:var(--side);color:white;border:0;display:flex;flex-direction:column;gap:8px;justify-content:center}.hero .next .eyebrow,.hero .next .muted{color:#aec5df}.hero .next button{align-self:flex-start;background:#fff;color:#173d63;margin-top:5px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}.metric{padding:15px 16px}.metric strong{display:block;font-size:28px;letter-spacing:-.05em;line-height:1.25}.metric .muted{font-size:12px}.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:9px}.bar>span{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .2s}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:25px 0 11px}.filters{display:grid;grid-template-columns:minmax(150px,2fr) 1fr 1fr;gap:9px;margin-bottom:12px}.week-list{display:grid;gap:8px}.week-row{display:grid;grid-template-columns:58px minmax(0,1fr) 132px 26px;align-items:center;gap:12px;padding:13px 15px;cursor:pointer}.week-row:hover{border-color:var(--accent)}.week-row .wk{font-size:13px;font-weight:750;color:var(--accent);background:var(--accentbg);border-radius:8px;text-align:center;padding:7px}.week-row h3{font-size:15px}.week-row .end{display:flex;flex-direction:column;align-items:flex-end;gap:6px}.week-row .end .muted{font-size:11px}.chev{font-size:20px;color:var(--muted);text-align:right}.phase-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.phase-card{display:block;text-align:left;min-width:0;cursor:pointer}.phase-card:hover{border-color:var(--accent)}.phase-card h3{margin:4px 0 2px}.phase-card .row{display:flex;justify-content:space-between;gap:6px}.detail-head{margin-bottom:15px}.detail-head h1{margin:7px 0 10px}.detail-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.detail-meta>div{border:1px solid var(--line);border-radius:9px;padding:8px 12px;min-width:105px;background:var(--paper)}.detail-meta strong{display:block;font-size:14px}.tabs{display:flex;gap:4px;overflow:auto;border-bottom:1px solid var(--line);margin-bottom:17px}.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;white-space:nowrap;padding:10px 12px;color:var(--muted)}.tabs button.active{border-bottom-color:var(--accent);color:var(--accent)}.detail-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,1fr);gap:14px}.stack{display:grid;gap:14px;align-content:start}.card h3{margin-bottom:9px}.checkrow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-weight:400}.checkrow:last-child{border-bottom:0}.checkrow input{margin-top:5px}.checkrow.checked span{text-decoration:line-through;color:var(--muted)}.res{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.res:last-child{border:0}.res a{font-weight:600;overflow-wrap:anywhere}.quiz{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}.quiz:first-child{border-top:0;padding-top:0;margin-top:0}.option{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:10px;margin:7px 0;font-weight:400;cursor:pointer}.option.selected{border-color:var(--accent);background:var(--accentbg)}.feedback{padding:8px 10px;margin-top:8px;border-left:3px solid var(--accent);font-size:13px}.correct{color:var(--green)}.incorrect{color:#a64b39}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:13px}.field .muted{font-weight:400}.notice{border-left:3px solid var(--accent);padding:12px 14px;background:var(--accentbg);border-radius:0 8px 8px 0;font-size:13px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}.days{display:grid;gap:9px}.days div{display:grid;grid-template-columns:76px 1fr;gap:12px}.days span{font-weight:700;color:var(--accent)}.modal{position:fixed;inset:0;background:#091726a8;display:grid;place-items:center;z-index:20;padding:16px}.modal[hidden]{display:none}.modal .card{width:min(800px,100%);max-height:92vh;overflow:auto}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.toast{position:fixed;bottom:15px;right:15px;max-width:min(90vw,450px);padding:11px 16px;border-radius:9px;background:var(--side);color:white;box-shadow:var(--shadow);z-index:30}.toast[hidden]{display:none}.empty{text-align:center;color:var(--muted);padding:30px}.footer{color:var(--muted);font-size:12px;margin-top:26px}.mobile-nav{display:none}.progress-status{font-size:12px}.spacer{height:10px}.callout{border:1px dashed var(--line);border-radius:9px;padding:12px;margin:10px 0}.print-only{display:none}
+@media(prefers-color-scheme:dark){:root{--bg:#101720;--paper:#182330;--ink:#e4ebf3;--muted:#a6b3c3;--line:#314153;--accent:#9ac9f1;--accentbg:#213a51;--side:#0c1624;--green:#86c5a9;--amber:#edc483;--shadow:none}.pill.done{background:#203d35}.pill.warn{background:#463b29}button.primary{background:#2c5e8b;border-color:#4878a5;color:white}.incorrect{color:#efa99a}.hero .next button{color:#173d63}.logo{background:#cfe2f4}}
+@media(max-width:1000px){.shell{grid-template-columns:215px minmax(0,1fr)}.main{padding:24px 22px}.phase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.detail-grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr}.week-row{grid-template-columns:50px minmax(0,1fr) 105px 16px}}
+@media(max-width:680px){.shell{display:block}.sidebar{height:auto;position:static;padding:12px 13px}.brand{padding:0;border:0}.sidebar .navlabel,.sidebar .nav{display:none}.mobile-nav{display:block;margin-top:10px}.mobile-nav select{background:#1f354d;color:white;border-color:#40566c}.main{padding:17px 12px 35px}.topbar{margin-bottom:15px}.topbar .actions{width:100%}.topbar .actions button{font-size:12px;padding:7px 9px}.card{padding:14px}.hero{gap:10px;margin-bottom:12px}.metrics{gap:8px;margin-bottom:12px}.metric strong{font-size:24px}.metric{padding:12px}.phase-grid{gap:7px}.phase-card h3{font-size:14px}.week-row{grid-template-columns:42px minmax(0,1fr) 18px;gap:9px;padding:11px}.week-row .end{display:none}.week-row .wk{font-size:11px}.week-row h3{font-size:14px}.week-row .muted{font-size:12px}.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}.formgrid{grid-template-columns:1fr}.section-head{margin-top:18px}.detail-meta>div{flex:1;min-width:95px}.tabs button{font-size:13px}.detail-head h1{font-size:29px}.detail-meta{gap:5px}.days div{grid-template-columns:64px 1fr}}
+@media print{.sidebar,.topbar,.tabs,.actions,button,.filters,.footer{display:none!important}.shell,.detail-grid{display:block}.main{padding:0}.card{box-shadow:none;break-inside:avoid}.print-only{display:block}}
+</style></head><body>
+<script type="application/json" id="initial-data">
+{
+  "version": 1,
+  "title": "Profanity Filter · Development Lab",
+  "start": "",
+  "weeks": [
+    {
+      "id": "w0",
+      "number": 0,
+      "phase": 0,
+      "title": "Environment validation",
+      "goal": "Establish and verify the development environment and smoke-test baseline.",
+      "concepts": "Debian; Node; locked dependencies; smoke tests",
+      "tasks": [
+        "Record development environment versions",
+        "Run setup and smoke tests in an authorized workspace",
+        "Preserve baseline logs and distinguish reported from independently verified evidence"
+      ],
+      "resources": [
+        {
+          "title": "Mozilla Extension Workshop — development",
+          "url": "https://extensionworkshop.com/documentation/develop/"
+        },
+        {
+          "title": "npm — package-lock.json",
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+        },
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        }
+      ],
+      "github": "Locate the existing checkout and inspect its history without changing it.",
+      "practical": "Explain what the synthetic mute and MV3 messaging tests prove, and what they do not.",
+      "acceptance": "Setup and smoke tests are independently reproduced and documented.",
+      "quiz": [
+        {
+          "question": "What does a synthetic mute test establish?",
+          "options": [
+            "Known audio can be muted in the test setup",
+            "YouTube integration is finished",
+            "Android is supported"
+          ],
+          "correct": 0,
+          "explanation": "A controlled test does not establish real-world capture or recognition."
+        },
+        {
+          "question": "What makes dependencies reproducible?",
+          "options": [
+            "Installing whatever is newest each time",
+            "Deleting version information",
+            "A checked-in lockfile and documented installation"
+          ],
+          "correct": 2,
+          "explanation": "A lockfile records a resolved dependency tree."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 1,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w1",
+      "number": 1,
+      "phase": 1,
+      "title": "Repository & GitHub bootcamp",
+      "goal": "Build confidence with GitHub before touching production code.",
+      "concepts": "repository; commit; branch; pull request; clone; status; diff",
+      "tasks": [
+        "Complete Hello World in a disposable private practice repository or local sandbox",
+        "Use GitHub web UI to create a branch, edit README, commit, open and merge a PR",
+        "With Codex, inspect existing checkout and integrate setup only after review",
+        "Create a roadmap issue and a small feature branch; run baseline checks"
+      ],
+      "resources": [
+        {
+          "title": "GitHub Hello World — create a branch, commit and PR",
+          "url": "https://docs.github.com/en/get-started/using-github/hello-world"
+        },
+        {
+          "title": "GitHub Skills — guided practice courses",
+          "url": "https://skills.github.com/"
+        },
+        {
+          "title": "GitHub Docs — getting started with Git",
+          "url": "https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git"
+        },
+        {
+          "title": "Pro Git — chapters 1–3",
+          "url": "https://git-scm.com/book/en/v2"
+        },
+        {
+          "title": "npm — package-lock.json",
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+        },
+        {
+          "title": "OpenAI — iterative development workflows with Codex",
+          "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex"
+        }
+      ],
+      "github": "Create your first practice PR yourself; identify main, history, diff and the merged commit; learn git status/log/diff by explaining outputs.",
+      "practical": "Demonstrate branch → change → commit → PR → review → merge in a sandbox, then explain why a clean checkout matters.",
+      "acceptance": "Fresh checkout builds and smoke tests run; learner completes practice PR without blind copy-paste.",
+      "quiz": [
+        {
+          "question": "What is a commit?",
+          "options": [
+            "A remote server",
+            "A test failure",
+            "A recorded snapshot of changes"
+          ],
+          "correct": 2,
+          "explanation": "Commits record repository history."
+        },
+        {
+          "question": "What is a pull request for?",
+          "options": [
+            "Installing dependencies",
+            "Proposing changes for review and merge",
+            "Deleting all branches"
+          ],
+          "correct": 1,
+          "explanation": "A PR makes proposed changes reviewable."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 2,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w2",
+      "number": 2,
+      "phase": 1,
+      "title": "Firefox extension fundamentals",
+      "goal": "Build a minimal extension and understand its execution contexts.",
+      "concepts": "JavaScript basics; TypeScript types; manifest; content script; background; message passing",
+      "tasks": [
+        "Read JS functions, objects, promises and basic TS types; use small exercises",
+        "Create minimal MV3 extension and typed message interface",
+        "Add popup, content script and least-privilege permissions",
+        "Test reload, tab isolation and unrelated websites"
+      ],
+      "resources": [
+        {
+          "title": "MDN Learn web development — JavaScript",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+        },
+        {
+          "title": "TypeScript Handbook — everyday types and narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        },
+        {
+          "title": "MDN — anatomy of a WebExtension",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension"
+        },
+        {
+          "title": "MDN — WebExtension content scripts",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts"
+        },
+        {
+          "title": "MDN — manifest permissions",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions"
+        }
+      ],
+      "github": "Create an issue, create a branch from main, review manifest diff and open a draft PR.",
+      "practical": "Draw the execution contexts and explain one message end to end; demonstrate popup state on a test page.",
+      "acceptance": "Minimal extension loads and messages reliably; does not activate unrelated pages.",
+      "quiz": [
+        {
+          "question": "Which file declares extension permissions?",
+          "options": [
+            "package-lock.json",
+            "manifest.json",
+            "README.md"
+          ],
+          "correct": 1,
+          "explanation": "The manifest declares extension capabilities."
+        },
+        {
+          "question": "Where does a content script run?",
+          "options": [
+            "In the context of a web page with browser isolation",
+            "Only on GitHub",
+            "Inside the operating system kernel"
+          ],
+          "correct": 0,
+          "explanation": "Content scripts interact with pages subject to browser boundaries."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 2,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w3",
+      "number": 3,
+      "phase": 1,
+      "title": "Player detection & lifecycle",
+      "goal": "Monitor media state on controlled pages.",
+      "concepts": "DOM; events; state machine; listeners; single-page navigation",
+      "tasks": [
+        "Create local media fixtures",
+        "Observe play, pause, seek, rate and element replacement",
+        "Implement state transitions and listener cleanup",
+        "Simulate multiple video elements and navigation"
+      ],
+      "resources": [
+        {
+          "title": "MDN — HTMLMediaElement API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+        },
+        {
+          "title": "MDN — MutationObserver",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver"
+        },
+        {
+          "title": "MDN JavaScript Guide — fundamentals, promises and modules",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+        },
+        {
+          "title": "GitHub flow — branches and review",
+          "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+        }
+      ],
+      "github": "Write an issue with reproduction steps and attach a small state diagram to the PR.",
+      "practical": "Explain what happens after a seek; show repeated navigation without duplicate listeners.",
+      "acceptance": "Player state tests pass; stale element listeners are removed.",
+      "quiz": [
+        {
+          "question": "What does a state machine make explicit?",
+          "options": [
+            "Allowed states and transitions",
+            "Audio frequency",
+            "GitHub billing"
+          ],
+          "correct": 0,
+          "explanation": "Explicit transitions help prevent inconsistent state."
+        },
+        {
+          "question": "Why clean up event listeners?",
+          "options": [
+            "Increase file size",
+            "Disable Git",
+            "Prevent duplicate behavior and resource leaks"
+          ],
+          "correct": 2,
+          "explanation": "Removed elements should not keep active handlers."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w4",
+      "number": 4,
+      "phase": 1,
+      "title": "Testing & review",
+      "goal": "Create repeatable tests and practice PR review.",
+      "concepts": "unit tests; integration tests; browser tests; CI; code review",
+      "tasks": [
+        "Set up unit tests and Playwright browser tests",
+        "Create GitHub Actions workflow to build and test",
+        "Practice review comments, requesting changes and resolving a harmless practice conflict",
+        "Document baseline checks and optional independent audit"
+      ],
+      "resources": [
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "Node.js — test runner",
+          "url": "https://nodejs.org/api/test.html"
+        },
+        {
+          "title": "GitHub Actions quickstart",
+          "url": "https://docs.github.com/en/actions/get-started/quickstart"
+        },
+        {
+          "title": "GitHub — reviewing pull requests quickstart",
+          "url": "https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart"
+        },
+        {
+          "title": "GitHub — resolving a merge conflict",
+          "url": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github"
+        }
+      ],
+      "github": "Review a PR in Files changed; deliberately fail a harmless test and inspect Actions logs; resolve a sandbox conflict.",
+      "practical": "Explain three test levels and find the failing assertion in CI; resolve conflict without deleting valid changes.",
+      "acceptance": "CI passes; review checklist and reproducible testing instructions are committed.",
+      "quiz": [
+        {
+          "question": "What is CI?",
+          "options": [
+            "A type of audio codec",
+            "A new branch name",
+            "Automatically running checks on code changes"
+          ],
+          "correct": 2,
+          "explanation": "CI finds regressions during development."
+        },
+        {
+          "question": "What does a merge conflict mean?",
+          "options": [
+            "All code is lost",
+            "Git cannot automatically combine overlapping changes",
+            "The internet is down"
+          ],
+          "correct": 1,
+          "explanation": "A person must reconcile conflicting edits."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 2,
+      "apiHigh": 4,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w5",
+      "number": 5,
+      "phase": 2,
+      "title": "Digital audio fundamentals",
+      "goal": "Understand and measure PCM sample manipulation.",
+      "concepts": "sample rate; amplitude; channels; gain; clipping",
+      "tasks": [
+        "Generate safe test tones and PCM arrays",
+        "Mute exact sample intervals offline",
+        "Visualize before/after waveform and test edge boundaries",
+        "Compare mono and stereo sample counts"
+      ],
+      "resources": [
+        {
+          "title": "MDN — Web Audio API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+        },
+        {
+          "title": "MDN — using the Web Audio API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API"
+        },
+        {
+          "title": "MDN — AudioBuffer",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+        },
+        {
+          "title": "MDN — typed arrays",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+        }
+      ],
+      "github": "Commit a small deterministic fixture and test; review generated vs source files.",
+      "practical": "Calculate samples in 100 ms at 48 kHz and prove exact mute interval.",
+      "acceptance": "4,800 samples per channel muted in a deterministic 48 kHz test; outside interval unchanged.",
+      "quiz": [
+        {
+          "question": "At 48 kHz, how many samples per channel are in 100 ms?",
+          "options": [
+            "48000",
+            "4800",
+            "480"
+          ],
+          "correct": 1,
+          "explanation": "48000 × 0.1 = 4800."
+        },
+        {
+          "question": "What is clipping?",
+          "options": [
+            "Signal exceeds the representable range",
+            "A branch merge",
+            "Audio plays at half speed"
+          ],
+          "correct": 0,
+          "explanation": "Clipping distorts the waveform."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w6",
+      "number": 6,
+      "phase": 2,
+      "title": "Browser media audio access",
+      "goal": "Determine permitted audio access and restoration paths.",
+      "concepts": "AudioContext; media source nodes; CORS; autoplay",
+      "tasks": [
+        "Test same-origin local media and documented APIs",
+        "Compare cross-origin cases using authorized fixtures",
+        "Record silence, duplicated audio and unsupported cases",
+        "Test disable, volume and ordinary playback restoration"
+      ],
+      "resources": [
+        {
+          "title": "MDN — MediaElementAudioSourceNode",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode"
+        },
+        {
+          "title": "MDN — CORS",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+        },
+        {
+          "title": "MDN — using the Web Audio API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API"
+        },
+        {
+          "title": "MDN — HTMLMediaElement API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+        }
+      ],
+      "github": "Record each experiment as an issue with reproduction and logs; keep failed experiments separate from main.",
+      "practical": "Draw the audio graph and explain why a browser may return silence or deny access.",
+      "acceptance": "At least one permitted controlled-media path demonstrated or a reproducible blocker documented.",
+      "quiz": [
+        {
+          "question": "What does CORS govern?",
+          "options": [
+            "Cross-origin resource access",
+            "Git merge speed",
+            "Sample rate"
+          ],
+          "correct": 0,
+          "explanation": "Browsers enforce cross-origin boundaries."
+        },
+        {
+          "question": "Why test disable behavior?",
+          "options": [
+            "To hide errors",
+            "To erase logs",
+            "To verify normal playback can be restored"
+          ],
+          "correct": 2,
+          "explanation": "An extension should not leave playback broken."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w7",
+      "number": 7,
+      "phase": 2,
+      "title": "AudioWorklet & real-time processing",
+      "goal": "Process audio without blocking the interface.",
+      "concepts": "worklet; worker; render quantum; latency; messaging",
+      "tasks": [
+        "Implement pass-through worklet on controlled media",
+        "Move heavy recognition work outside the audio thread",
+        "Add lightweight statistics and scheduled gain changes",
+        "Measure a ten-minute playback run for glitches and memory"
+      ],
+      "resources": [
+        {
+          "title": "MDN — AudioWorklet",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+        },
+        {
+          "title": "MDN — using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        },
+        {
+          "title": "MDN — Web Audio API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        }
+      ],
+      "github": "Create a focused worklet PR with measured results; attach a test log.",
+      "practical": "Explain why expensive inference belongs outside the real-time audio processor; compare pass-through output.",
+      "acceptance": "No persistent glitches in controlled playback; audio thread remains lightweight.",
+      "quiz": [
+        {
+          "question": "Where should expensive inference normally execute?",
+          "options": [
+            "Inside every audio render callback",
+            "Inside a README",
+            "A separate worker or suitable runtime"
+          ],
+          "correct": 2,
+          "explanation": "Heavy work can cause real-time audio dropouts."
+        },
+        {
+          "question": "Why measure memory during a long run?",
+          "options": [
+            "Increase pitch",
+            "Detect leaks or unbounded growth",
+            "Change the model license"
+          ],
+          "correct": 1,
+          "explanation": "Long runs reveal resource accumulation."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w8",
+      "number": 8,
+      "phase": 2,
+      "title": "YouTube feasibility & policy gate",
+      "goal": "Decide if authorized YouTube integration is viable before investing further.",
+      "concepts": "platform policies; API scope; browser security; architectural alternatives",
+      "tasks": [
+        "Review applicable YouTube terms and Mozilla policies",
+        "Test only permitted player interactions and audio/caption paths",
+        "Record technical and policy uncertainty separately",
+        "Choose proceed, redesign or controlled-media fallback"
+      ],
+      "resources": [
+        {
+          "title": "YouTube Terms of Service",
+          "url": "https://www.youtube.com/t/terms"
+        },
+        {
+          "title": "YouTube API Services developer policies",
+          "url": "https://developers.google.com/youtube/terms/developer-policies"
+        },
+        {
+          "title": "Mozilla — Add-on Policies",
+          "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/"
+        },
+        {
+          "title": "MDN — MediaElementAudioSourceNode",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode"
+        }
+      ],
+      "github": "Write an architecture decision record (ADR) and link experiment issues; approve the decision in a PR.",
+      "practical": "Present evidence for the selected path and explain why local playback processing is not automatically authorized.",
+      "acceptance": "Proceed only with a supported, authorized architecture; otherwise document fallback and replan.",
+      "quiz": [
+        {
+          "question": "Does a successful local fixture prove YouTube compatibility?",
+          "options": [
+            "Only if GitHub is public",
+            "No, platform and cross-origin constraints differ",
+            "Yes, always"
+          ],
+          "correct": 1,
+          "explanation": "Real platform conditions need their own evidence."
+        },
+        {
+          "question": "What should happen if the required method is unsupported?",
+          "options": [
+            "Redesign or restrict scope",
+            "Disable browser protections",
+            "Claim success anyway"
+          ],
+          "correct": 0,
+          "explanation": "A feasibility gate prevents unsupported architecture from becoming a product dependency."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 3,
+      "apiHigh": 5,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w9",
+      "number": 9,
+      "phase": 3,
+      "title": "Speech recognition survey",
+      "goal": "Select candidates for local low-latency recognition.",
+      "concepts": "ASR; streaming; inference; quantization; WASM; timestamps",
+      "tasks": [
+        "Compare Whisper, sherpa-onnx and keyword spotting",
+        "Review runtime, licensing and supported timestamp outputs",
+        "Shortlist two or three candidate configurations",
+        "Create a benchmark protocol before choosing a winner"
+      ],
+      "resources": [
+        {
+          "title": "whisper.cpp — models and runtimes",
+          "url": "https://github.com/ggml-org/whisper.cpp"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "sherpa-onnx — ASR, VAD and keyword spotting",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/"
+        },
+        {
+          "title": "MDN — WebAssembly",
+          "url": "https://developer.mozilla.org/en-US/docs/WebAssembly"
+        }
+      ],
+      "github": "Create a research issue per candidate; compare options in a markdown table.",
+      "practical": "Explain streaming vs batch recognition and why transcript quality alone is insufficient.",
+      "acceptance": "Shortlist includes latency, accuracy, memory, timestamp and licensing criteria.",
+      "quiz": [
+        {
+          "question": "What is inference?",
+          "options": [
+            "Running a trained model on inputs",
+            "Training GitHub branches",
+            "Recording a new commit"
+          ],
+          "correct": 0,
+          "explanation": "Inference produces predictions from model weights."
+        },
+        {
+          "question": "What matters for preemptive filtering beyond text accuracy?",
+          "options": [
+            "Repository color",
+            "File name length",
+            "Decision latency and word boundaries"
+          ],
+          "correct": 2,
+          "explanation": "Correct but late decisions can leak audio."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w10",
+      "number": 10,
+      "phase": 3,
+      "title": "Evaluation dataset & ground truth",
+      "goal": "Create repeatable, clean and lawful benchmark fixtures.",
+      "concepts": "annotation; ground truth; held-out data; bias; licenses",
+      "tasks": [
+        "Build manifest for about 140 initial clips using original or licensed material and safe test words",
+        "Include clean, similar-sounding, noisy and rapid speech",
+        "Annotate target start/end times and split development from held-out data",
+        "Record license and provenance; avoid putting private recordings into Git"
+      ],
+      "resources": [
+        {
+          "title": "Creative Commons — license types",
+          "url": "https://creativecommons.org/share-your-work/cclicenses/"
+        },
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "MDN — AudioBuffer",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+        }
+      ],
+      "github": "Commit small fixture metadata; keep large/private audio out of the repo and document approved access.",
+      "practical": "Annotate three clips manually; compare with an independent annotation and explain leakage.",
+      "acceptance": "Dataset manifest, split and benchmark runner exist; every clip has provenance.",
+      "quiz": [
+        {
+          "question": "What is ground truth?",
+          "options": [
+            "The model's own guess",
+            "A Git tag",
+            "A reference label used for comparison"
+          ],
+          "correct": 2,
+          "explanation": "Evaluation compares predictions to independent labels."
+        },
+        {
+          "question": "Why separate held-out data?",
+          "options": [
+            "Remove all clean clips",
+            "Avoid tuning to the final evaluation set",
+            "Make accuracy look higher"
+          ],
+          "correct": 1,
+          "explanation": "Held-out data estimates generalization."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w11",
+      "number": 11,
+      "phase": 3,
+      "title": "Standalone recognition engine",
+      "goal": "Run a chosen candidate on controlled audio.",
+      "concepts": "resampling; model loading; recognition adapter; throughput",
+      "tasks": [
+        "Create model-independent recognition interface",
+        "Convert audio into the model's expected format",
+        "Return timestamps and confidence when available",
+        "Measure load time, real-time factor, latency and memory"
+      ],
+      "resources": [
+        {
+          "title": "whisper.cpp — models and runtimes",
+          "url": "https://github.com/ggml-org/whisper.cpp"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "MDN — using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        }
+      ],
+      "github": "Create a model-adapter branch; keep model weights out of Git unless licensing and size permit.",
+      "practical": "Run the same fixture twice and explain why a real-time factor below one does not guarantee prompt decisions.",
+      "acceptance": "Standalone adapter produces reproducible recognition results with measured timing.",
+      "quiz": [
+        {
+          "question": "What is real-time factor?",
+          "options": [
+            "Audio volume",
+            "Processing time divided by audio duration",
+            "Number of commits per hour"
+          ],
+          "correct": 1,
+          "explanation": "A factor below one means faster than real-time overall."
+        },
+        {
+          "question": "Why use an adapter?",
+          "options": [
+            "Swap models without rewriting callers",
+            "Avoid testing",
+            "Remove timestamps"
+          ],
+          "correct": 0,
+          "explanation": "An interface isolates runtime-specific details."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w12",
+      "number": 12,
+      "phase": 3,
+      "title": "Model comparison & selection",
+      "goal": "Choose the initial runtime by measured evidence.",
+      "concepts": "benchmark controls; p95 latency; model trade-offs; licensing",
+      "tasks": [
+        "Compare candidates on the same device and dataset",
+        "Measure accuracy, timing, startup and resource use",
+        "Compare smaller models or streaming configurations",
+        "Record decision and fallback; reserve time if none passes"
+      ],
+      "resources": [
+        {
+          "title": "whisper.cpp — models and runtimes",
+          "url": "https://github.com/ggml-org/whisper.cpp"
+        },
+        {
+          "title": "sherpa-onnx — ASR, VAD and keyword spotting",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        }
+      ],
+      "github": "Publish benchmark tables and ADR; review evidence rather than agent preference.",
+      "practical": "Explain which candidate wins on latency and which on accuracy; justify the choice using measured data.",
+      "acceptance": "Chosen runtime has documented evidence and browser feasibility; no unsupported selection.",
+      "quiz": [
+        {
+          "question": "Why use the same dataset for both models?",
+          "options": [
+            "Enable a fair comparison",
+            "Make models identical",
+            "Avoid ground truth"
+          ],
+          "correct": 0,
+          "explanation": "Consistent inputs control evaluation conditions."
+        },
+        {
+          "question": "What does p95 latency describe?",
+          "options": [
+            "The maximum possible time",
+            "The average word count",
+            "A threshold at or below which roughly 95% of observations fall"
+          ],
+          "correct": 2,
+          "explanation": "Percentiles characterize tail behavior."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 3,
+      "apiHigh": 5,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w13",
+      "number": 13,
+      "phase": 4,
+      "title": "Bounded audio buffering",
+      "goal": "Design deterministic lookahead on controlled media.",
+      "concepts": "ring buffer; producer-consumer; overflow; underflow; bounded queues",
+      "tasks": [
+        "Implement sample-indexed circular buffer",
+        "Define write/read pointers and reset behavior",
+        "Test underflow, overflow and exact ordering",
+        "Measure occupancy and verify unmodified samples"
+      ],
+      "resources": [
+        {
+          "title": "MDN — typed arrays",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+        },
+        {
+          "title": "MDN — AudioBuffer",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+        },
+        {
+          "title": "MDN — AudioWorklet",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+        },
+        {
+          "title": "MDN — using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        }
+      ],
+      "github": "Keep buffer changes in one focused PR; review invariants and tests line by line.",
+      "practical": "Trace a six-slot ring buffer on paper through wraparound; explain why delay alone causes A/V issues.",
+      "acceptance": "Bounded memory; deterministic order; stale audio cleared on reset.",
+      "quiz": [
+        {
+          "question": "What is a ring buffer?",
+          "options": [
+            "An unlimited log",
+            "A speech model",
+            "A fixed-size structure that wraps read/write positions"
+          ],
+          "correct": 2,
+          "explanation": "Circular storage supports bounded streaming."
+        },
+        {
+          "question": "What is underflow?",
+          "options": [
+            "Excessive volume",
+            "Consumer needs data that is not available",
+            "A duplicate branch"
+          ],
+          "correct": 1,
+          "explanation": "Underflow must have defined recovery behavior."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w14",
+      "number": 14,
+      "phase": 4,
+      "title": "Clock and timestamp mapping",
+      "goal": "Map recognition boundaries to media and sample clocks.",
+      "concepts": "clock domains; drift; sample indices; resampling; session IDs",
+      "tasks": [
+        "Document all clock domains",
+        "Implement mapping for known resampling ratios and media offsets",
+        "Reject results from old playback sessions",
+        "Measure drift and test seeks, pauses and playback rates"
+      ],
+      "resources": [
+        {
+          "title": "MDN — AudioContext.getOutputTimestamp()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp"
+        },
+        {
+          "title": "MDN — HTMLMediaElement API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+        },
+        {
+          "title": "MDN — AudioBuffer",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        }
+      ],
+      "github": "Review numerical assumptions and attach deterministic test vectors to a PR.",
+      "practical": "Convert a known 0.25 s interval to samples and explain how a session ID prevents stale decisions.",
+      "acceptance": "Known mappings match expected sample intervals; delayed results cannot affect new sessions.",
+      "quiz": [
+        {
+          "question": "At 48 kHz, 0.25 seconds equals how many samples per channel?",
+          "options": [
+            "48000",
+            "12000",
+            "1200"
+          ],
+          "correct": 1,
+          "explanation": "48000 × 0.25 = 12000."
+        },
+        {
+          "question": "What is clock drift?",
+          "options": [
+            "Timing differences accumulating between clocks",
+            "A Git conflict",
+            "A muted word"
+          ],
+          "correct": 0,
+          "explanation": "Independent clocks may advance at different effective rates."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w15",
+      "number": 15,
+      "phase": 4,
+      "title": "Mute scheduler & smoothing",
+      "goal": "Suppress designated intervals precisely without unnecessary artifacts.",
+      "concepts": "gain envelopes; ramps; interval merge; padding",
+      "tasks": [
+        "Define typed censorship events and validate bounds",
+        "Implement sample-oriented mute scheduling and short transitions",
+        "Merge overlapping events and reject stale events",
+        "Compare output against exact reference windows"
+      ],
+      "resources": [
+        {
+          "title": "MDN — GainNode",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/GainNode"
+        },
+        {
+          "title": "MDN — AudioParam",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioParam"
+        },
+        {
+          "title": "MDN — AudioWorklet",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+        }
+      ],
+      "github": "Use test-first PR: expected sample windows, implementation, test results.",
+      "practical": "Show how two overlapping intervals merge; identify what must be fully silent versus ramped.",
+      "acceptance": "Expected interval suppressed; surrounding audio unchanged outside agreed padding and ramps.",
+      "quiz": [
+        {
+          "question": "Why use short gain ramps?",
+          "options": [
+            "Reduce abrupt clicks at transitions",
+            "Increase latency indefinitely",
+            "Change word spelling"
+          ],
+          "correct": 0,
+          "explanation": "Smooth transitions reduce discontinuities."
+        },
+        {
+          "question": "How should overlapping mute intervals be handled?",
+          "options": [
+            "Unmute their intersection",
+            "Discard both",
+            "Merge compatible overlapping intervals"
+          ],
+          "correct": 2,
+          "explanation": "Merging prevents gaps between adjacent targets."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w16",
+      "number": 16,
+      "phase": 4,
+      "title": "Bleep engine & subsystem audit",
+      "goal": "Add moderate replacement tones and verify the audio subsystem.",
+      "concepts": "oscillator; gain; clipping; cancellation; deterministic tests",
+      "tasks": [
+        "Generate configurable low-volume replacement tone with fades",
+        "Suppress original signal during replacement",
+        "Audit queue, clock mapping, reset and recovery",
+        "Run full controlled-media audio engine suite"
+      ],
+      "resources": [
+        {
+          "title": "MDN — OscillatorNode",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode"
+        },
+        {
+          "title": "MDN — GainNode",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/GainNode"
+        },
+        {
+          "title": "MDN — AudioParam",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioParam"
+        },
+        {
+          "title": "MDN — AudioWorklet",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+        }
+      ],
+      "github": "Tag the tested audio milestone only after checks pass; write known limitations.",
+      "practical": "Demonstrate mute and bleep waveforms; explain why original audio must be suppressed during a bleep.",
+      "acceptance": "Audio subsystem driven by known timestamps passes deterministic tests; no clipping in fixtures.",
+      "quiz": [
+        {
+          "question": "What must happen to original audio during a bleep?",
+          "options": [
+            "It must be amplified",
+            "It must be duplicated",
+            "It must be suppressed"
+          ],
+          "correct": 2,
+          "explanation": "A replacement tone alone does not censor the original."
+        },
+        {
+          "question": "Why check output levels?",
+          "options": [
+            "Improve spelling",
+            "Avoid clipping and uncomfortable loudness",
+            "Speed up Git"
+          ],
+          "correct": 1,
+          "explanation": "Safe moderate levels and fades improve output quality."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w17",
+      "number": 17,
+      "phase": 5,
+      "title": "Vocabulary and detection rules",
+      "goal": "Map recognized speech to configurable target events.",
+      "concepts": "normalization; whole-word matching; phrases; provisional results",
+      "tasks": [
+        "Build configurable vocabulary with safe test labels",
+        "Normalize case and punctuation; implement exact boundaries and exceptions",
+        "Test phrases, repeats and harmless similar words",
+        "Separate provisional and final model outputs"
+      ],
+      "resources": [
+        {
+          "title": "MDN — regular expressions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+        },
+        {
+          "title": "TypeScript Handbook — everyday types and narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        },
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        }
+      ],
+      "github": "Make vocabulary changes reviewable with test cases; document configuration schema.",
+      "practical": "Explain why matching 'art' inside 'cartography' is wrong; design three counterexamples.",
+      "acceptance": "Rules pass clean and target fixtures without indiscriminate substring censorship.",
+      "quiz": [
+        {
+          "question": "Why use word boundaries?",
+          "options": [
+            "Delete settings",
+            "Prevent matching harmless substrings",
+            "Increase sample rate"
+          ],
+          "correct": 1,
+          "explanation": "Whole-word matching reduces lexical false positives."
+        },
+        {
+          "question": "Why distinguish provisional results?",
+          "options": [
+            "They can change as more context arrives",
+            "They are always correct",
+            "They are Git commits"
+          ],
+          "correct": 0,
+          "explanation": "Streaming recognition may revise earlier predictions."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w18",
+      "number": 18,
+      "phase": 5,
+      "title": "End-to-end integration",
+      "goal": "Connect recognition, detection and scheduled audio output.",
+      "concepts": "async pipeline; backpressure; queue limits; session cancellation",
+      "tasks": [
+        "Feed controlled PCM to buffer and recognition worker",
+        "Transform recognized words to timestamped events",
+        "Add bounded queues, late-event counters and session cancellation",
+        "Compare actual filtered output to annotated fixtures"
+      ],
+      "resources": [
+        {
+          "title": "MDN — using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        },
+        {
+          "title": "MDN — AudioWorklet",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+        },
+        {
+          "title": "MDN — AbortController",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+        },
+        {
+          "title": "TypeScript Handbook — everyday types and narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        }
+      ],
+      "github": "Open a draft integration PR; split fixes into reviewable commits; document reproduction.",
+      "practical": "Draw the pipeline without notes and explain what happens when recognition falls behind.",
+      "acceptance": "Automatic censorship works on controlled fixtures; failures and deadlines are observable.",
+      "quiz": [
+        {
+          "question": "What is backpressure?",
+          "options": [
+            "A mechanism to manage producers when consumers fall behind",
+            "A louder bleep",
+            "A Git branch"
+          ],
+          "correct": 0,
+          "explanation": "Bounded queues prevent accumulating unlimited work."
+        },
+        {
+          "question": "Why reject old session results?",
+          "options": [
+            "Make results faster by definition",
+            "Remove all timestamps",
+            "Prevent censorship of unrelated current audio"
+          ],
+          "correct": 2,
+          "explanation": "Seeking or switching invalidates earlier context."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w19",
+      "number": 19,
+      "phase": 5,
+      "title": "Recognition deadlines & buffering strategy",
+      "goal": "Measure trade-offs rather than guess buffer duration.",
+      "concepts": "lookahead; jitter; latency percentiles; missed deadlines",
+      "tasks": [
+        "Record latency from target onset to usable decision",
+        "Compare chunk sizes, model sizes and fixed delays",
+        "Test tail latency and report missed deadlines",
+        "Evaluate adaptive delay only if it preserves stable playback"
+      ],
+      "resources": [
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        },
+        {
+          "title": "MDN — AudioContext.getOutputTimestamp()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        }
+      ],
+      "github": "Publish a benchmark diff with configuration and raw summary; record decision thresholds.",
+      "practical": "Given 900 ms recognition, 150 ms jitter and 100 ms margin, calculate illustrative minimum lookahead.",
+      "acceptance": "Measured deadline distribution and documented buffer policy; overload visibly reported.",
+      "quiz": [
+        {
+          "question": "What is the illustrative minimum for 900+150+100 ms?",
+          "options": [
+            "900 ms",
+            "150 ms",
+            "1150 ms"
+          ],
+          "correct": 2,
+          "explanation": "Add recognition latency, jitter and margin in this simplified model."
+        },
+        {
+          "question": "Why examine p99 rather than only mean?",
+          "options": [
+            "Git requires it",
+            "Rare slow decisions can leak target words",
+            "Mean is always zero"
+          ],
+          "correct": 1,
+          "explanation": "Tail latency matters for deadlines."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w20",
+      "number": 20,
+      "phase": 5,
+      "title": "Audio/video synchronization gate",
+      "goal": "Establish acceptable synchronized playback or revise scope.",
+      "concepts": "media time; A/V alignment; startup; seek; supported playback",
+      "tasks": [
+        "Test synchronized delay on controlled media",
+        "Measure startup, steady-state drift, seek and rate changes",
+        "Revisit authorized YouTube approaches from W8",
+        "Document proceed, revise, or controlled-media-only decision"
+      ],
+      "resources": [
+        {
+          "title": "MDN — HTMLMediaElement API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+        },
+        {
+          "title": "MDN — AudioContext.getOutputTimestamp()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp"
+        },
+        {
+          "title": "YouTube Terms of Service",
+          "url": "https://www.youtube.com/t/terms"
+        },
+        {
+          "title": "YouTube API Services developer policies",
+          "url": "https://developers.google.com/youtube/terms/developer-policies"
+        },
+        {
+          "title": "Mozilla — Add-on Policies",
+          "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/"
+        }
+      ],
+      "github": "Review an ADR with side-by-side evidence; merge only a supported path.",
+      "practical": "Explain why delaying audio alone is insufficient; measure A/V offset on a known fixture.",
+      "acceptance": "Synchronization evidence supports chosen path; do not claim production readiness if blocked.",
+      "quiz": [
+        {
+          "question": "What happens if only audio is delayed by seconds?",
+          "options": [
+            "Git changes branch",
+            "Video and audio become misaligned",
+            "Recognition is automatically perfect"
+          ],
+          "correct": 1,
+          "explanation": "Video must stay aligned to its corresponding audio."
+        },
+        {
+          "question": "What should a failed synchronization gate trigger?",
+          "options": [
+            "Redesign or restrict the supported scope",
+            "Hide delay",
+            "Publish as complete"
+          ],
+          "correct": 0,
+          "explanation": "A failed feasibility gate changes the plan."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w21",
+      "number": 21,
+      "phase": 6,
+      "title": "Accuracy baseline",
+      "goal": "Measure detection and actual suppression separately.",
+      "concepts": "precision; recall; F1; false events/hour; timing coverage",
+      "tasks": [
+        "Build scoring runner against held-out ground truth",
+        "Count true, false and missed detections",
+        "Measure complete suppression and late decisions separately",
+        "Record boundary errors and long clean playback results"
+      ],
+      "resources": [
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        },
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        }
+      ],
+      "github": "Commit benchmark script and versioned summary; link dataset version.",
+      "practical": "Compute precision and recall for 95 true detections, 3 false positives and 5 misses.",
+      "acceptance": "Baseline report includes detection and audible suppression metrics with denominator and test conditions.",
+      "quiz": [
+        {
+          "question": "Recall with 95 true positives and 5 misses is?",
+          "options": [
+            "95%",
+            "97%",
+            "5%"
+          ],
+          "correct": 0,
+          "explanation": "Recall = TP/(TP+FN)."
+        },
+        {
+          "question": "Precision with 95 true and 3 false detections is approximately?",
+          "options": [
+            "95%",
+            "3.1%",
+            "96.9%"
+          ],
+          "correct": 2,
+          "explanation": "Precision = 95/98."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w22",
+      "number": 22,
+      "phase": 6,
+      "title": "False-positive reduction",
+      "goal": "Reduce needless interruption of clean content.",
+      "concepts": "confusions; thresholds; lexical precision; class imbalance",
+      "tasks": [
+        "Group false detections by cause",
+        "Test exceptions and calibrated confidence thresholds where supported",
+        "Measure long clean speech; compare precision and recall trade-offs",
+        "Keep held-out set untouched during tuning"
+      ],
+      "resources": [
+        {
+          "title": "MDN — regular expressions",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+        },
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "sherpa-onnx — ASR, VAD and keyword spotting",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/"
+        }
+      ],
+      "github": "File representative false-positive issues with fixture IDs; link fixes and results.",
+      "practical": "Identify two false-positive causes and demonstrate a before/after comparison.",
+      "acceptance": "False censorship decreases without an unacceptable loss of recall.",
+      "quiz": [
+        {
+          "question": "What is a false positive here?",
+          "options": [
+            "A target word missed",
+            "An approved PR",
+            "A harmless word incorrectly flagged"
+          ],
+          "correct": 2,
+          "explanation": "False positives cause unnecessary interruptions."
+        },
+        {
+          "question": "Why not maximize precision by never censoring?",
+          "options": [
+            "It raises sample rate",
+            "Recall would collapse",
+            "It improves all metrics"
+          ],
+          "correct": 1,
+          "explanation": "Both precision and recall matter."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w23",
+      "number": 23,
+      "phase": 6,
+      "title": "Missed-word reduction",
+      "goal": "Improve recall across varied speech conditions.",
+      "concepts": "VAD; SNR; overlapping windows; keyword spotting",
+      "tasks": [
+        "Cluster misses by speech speed, noise, accent and latency",
+        "Test normalization and overlapping chunks",
+        "Compare lightweight keyword spotting where appropriate",
+        "Retest precision to avoid regressions"
+      ],
+      "resources": [
+        {
+          "title": "sherpa-onnx — ASR, VAD and keyword spotting",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "MDN — Web Audio API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+        }
+      ],
+      "github": "Record one hypothesis per issue and show comparison to baseline.",
+      "practical": "Explain one recall/latency trade-off using actual benchmark numbers.",
+      "acceptance": "Recall improves measurably or limitations are documented with reproducible tests.",
+      "quiz": [
+        {
+          "question": "What is a false negative?",
+          "options": [
+            "A new branch",
+            "A target word not detected",
+            "A harmless word censored"
+          ],
+          "correct": 1,
+          "explanation": "Missed target words are false negatives."
+        },
+        {
+          "question": "Why retest precision after improving recall?",
+          "options": [
+            "More aggressive detection can increase false positives",
+            "Precision cannot change",
+            "To change file names"
+          ],
+          "correct": 0,
+          "explanation": "Tuning can trade one error type for another."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w24",
+      "number": 24,
+      "phase": 6,
+      "title": "End-to-end alpha audit",
+      "goal": "Assess what the listener actually hears.",
+      "concepts": "boundary error; event coverage; correlated errors; uncertainty",
+      "tasks": [
+        "Score full suppression, late decisions and clean false events",
+        "Measure median and p95 boundary error and A/V offset",
+        "Run a long stability test",
+        "Record failures with evidence; independent audit if useful"
+      ],
+      "resources": [
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "MDN — AudioContext.getOutputTimestamp()",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp"
+        },
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        }
+      ],
+      "github": "Create alpha milestone and release-blocking issues; link benchmark version.",
+      "practical": "Explain why 95% independent per-word success yields about 81.5% for four words.",
+      "acceptance": "Proposed alpha: ≥95% complete suppression, ≥97% precision, ≤1 false event/hour; report actual results.",
+      "quiz": [
+        {
+          "question": "With independent 95% per-word success, chance all four succeed is about?",
+          "options": [
+            "81.5%",
+            "95%",
+            "20%"
+          ],
+          "correct": 0,
+          "explanation": "0.95 to the fourth power is about 0.8145."
+        },
+        {
+          "question": "Why measure actual suppression separately?",
+          "options": [
+            "Detection and output are always identical",
+            "It changes Git permissions",
+            "A correctly detected word may still play before muting"
+          ],
+          "correct": 2,
+          "explanation": "Timing errors can defeat recognition success."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 4,
+      "apiHigh": 6,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w25",
+      "number": 25,
+      "phase": 7,
+      "title": "Desktop settings & interface",
+      "goal": "Give users transparent control of supported features.",
+      "concepts": "UI state; persistence; accessibility; configuration",
+      "tasks": [
+        "Create popup and options for mute/bleep, vocabulary, padding and status",
+        "Add restore defaults and validated settings migration",
+        "Label unavailable or degraded filtering",
+        "Test keyboard, screen reader labels and small layouts"
+      ],
+      "resources": [
+        {
+          "title": "MDN — WebExtensions storage",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage"
+        },
+        {
+          "title": "MDN — accessibility learning",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+        },
+        {
+          "title": "MDN — anatomy of a WebExtension",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension"
+        },
+        {
+          "title": "TypeScript Handbook — everyday types and narrowing",
+          "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+        }
+      ],
+      "github": "Attach before/after UI screenshots to PR; review accessibility and defaults.",
+      "practical": "Demonstrate persistence after restart and explain the difference between enabled and functioning.",
+      "acceptance": "Settings survive restart; interface clearly reports inactive or degraded states.",
+      "quiz": [
+        {
+          "question": "Why distinguish enabled from actually working?",
+          "options": [
+            "They are identical",
+            "It reduces storage",
+            "A model or pipeline can fail despite a toggle being on"
+          ],
+          "correct": 2,
+          "explanation": "Honest status helps users know when protection is unavailable."
+        },
+        {
+          "question": "What does accessibility include?",
+          "options": [
+            "Removing controls",
+            "Keyboard navigation and meaningful labels",
+            "Only larger images"
+          ],
+          "correct": 1,
+          "explanation": "Accessible controls work across input methods."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w26",
+      "number": 26,
+      "phase": 7,
+      "title": "Playback lifecycle & recovery",
+      "goal": "Handle interruptions and failures without stale audio.",
+      "concepts": "cancellation; cleanup; error states; fail-safe policy",
+      "tasks": [
+        "Test pause/resume, seek, speed, switch, tab close and disable",
+        "Implement resource cleanup and session invalidation",
+        "Simulate recognition crash and insufficient buffering",
+        "Show explicit warning or pause if selected and supported"
+      ],
+      "resources": [
+        {
+          "title": "MDN — HTMLMediaElement API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+        },
+        {
+          "title": "MDN — AbortController",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+        },
+        {
+          "title": "MDN — using Web Workers",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+        },
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        }
+      ],
+      "github": "Create a regression issue per failure class; use a small PR for each root cause.",
+      "practical": "Demonstrate seeking while a recognition response is pending and explain the recovery path.",
+      "acceptance": "No stale events or unbounded resources; ordinary playback restored when possible.",
+      "quiz": [
+        {
+          "question": "What should happen to pending results after a seek?",
+          "options": [
+            "Merge the branches",
+            "Invalidate them if they belong to the old session",
+            "Apply all of them"
+          ],
+          "correct": 1,
+          "explanation": "Old timing decisions may no longer apply."
+        },
+        {
+          "question": "What should the extension report on a model crash?",
+          "options": [
+            "Filtering unavailable or degraded",
+            "Everything is protected",
+            "Nothing under any condition"
+          ],
+          "correct": 0,
+          "explanation": "Failure state must be visible."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w27",
+      "number": 27,
+      "phase": 7,
+      "title": "Desktop performance",
+      "goal": "Measure ordinary hardware and optimize evidence-backed bottlenecks.",
+      "concepts": "profiling; CPU; memory; throughput; quantization",
+      "tasks": [
+        "Run matched enabled/disabled playback on available physical PCs",
+        "Measure CPU, memory, throughput and stuttering",
+        "Profile hot paths and unnecessary allocations",
+        "Compare model variants; run at least 60-minute stability test"
+      ],
+      "resources": [
+        {
+          "title": "Firefox Profiler documentation",
+          "url": "https://profiler.firefox.com/docs/"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        },
+        {
+          "title": "whisper.cpp — models and runtimes",
+          "url": "https://github.com/ggml-org/whisper.cpp"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        }
+      ],
+      "github": "Attach benchmark hardware, runtime and config to a PR; avoid committing personal machine secrets.",
+      "practical": "Identify one measured bottleneck and show before/after result.",
+      "acceptance": "Proposed targets: ≤25% added total CPU capacity, ≤500 MB added memory, no persistent stutter; adjust only with evidence.",
+      "quiz": [
+        {
+          "question": "What is profiling?",
+          "options": [
+            "Measuring where resources are spent",
+            "Renaming functions",
+            "Deleting tests"
+          ],
+          "correct": 0,
+          "explanation": "Profiling locates real bottlenecks."
+        },
+        {
+          "question": "Why compare enabled and disabled playback?",
+          "options": [
+            "Make hardware faster",
+            "Avoid measuring baseline",
+            "Estimate overhead attributable to the extension"
+          ],
+          "correct": 2,
+          "explanation": "Baseline comparison controls other work."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w28",
+      "number": 28,
+      "phase": 7,
+      "title": "Desktop beta & security audit",
+      "goal": "Prepare a limited beta with clear privacy boundaries.",
+      "concepts": "least privilege; dependency security; data retention; packaging",
+      "tasks": [
+        "Review permissions, network requests, messages and storage",
+        "Check model and dependency licenses and packaging policy",
+        "Test malformed messages and privacy disclosures",
+        "Prepare signed or temporary beta via appropriate Mozilla workflow"
+      ],
+      "resources": [
+        {
+          "title": "MDN — extension security best practices",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Security_best_practices"
+        },
+        {
+          "title": "MDN — manifest permissions",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions"
+        },
+        {
+          "title": "Mozilla — Add-on Policies",
+          "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/"
+        },
+        {
+          "title": "Mozilla — signing and distribution",
+          "url": "https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/"
+        }
+      ],
+      "github": "Review dependencies and security findings; document release-blocking defects in private issues where appropriate.",
+      "practical": "Explain why an extension should request only necessary host permissions and show network test evidence.",
+      "acceptance": "No unresolved critical privacy or security defects; beta limitations documented.",
+      "quiz": [
+        {
+          "question": "What is least privilege?",
+          "options": [
+            "Grant every permission",
+            "Remove all controls",
+            "Only grant permissions needed for the feature"
+          ],
+          "correct": 2,
+          "explanation": "Smaller permission scope reduces exposure."
+        },
+        {
+          "question": "What should be the default audio privacy behavior?",
+          "options": [
+            "Store transcripts forever",
+            "No external transmission unless explicitly justified and disclosed",
+            "Upload all audio silently"
+          ],
+          "correct": 1,
+          "explanation": "Local processing and transparency minimize unnecessary data exposure."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 3,
+      "apiHigh": 5,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w29",
+      "number": 29,
+      "phase": 8,
+      "title": "Android development setup",
+      "goal": "Validate mobile extension infrastructure early in adaptation.",
+      "concepts": "remote debugging; API compatibility; mobile lifecycle",
+      "tasks": [
+        "Review Android API compatibility and device testing workflow",
+        "Install a minimal authorized development build on a test device",
+        "Check popup, messages, storage and player detection",
+        "Document differences and reproduce failures"
+      ],
+      "resources": [
+        {
+          "title": "Mozilla — developing Firefox extensions for Android",
+          "url": "https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/"
+        },
+        {
+          "title": "Mozilla Extension Workshop — development",
+          "url": "https://extensionworkshop.com/documentation/develop/"
+        },
+        {
+          "title": "MDN — manifest permissions",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions"
+        }
+      ],
+      "github": "Make an Android compatibility issue list and add device/browser version to test results.",
+      "practical": "Demonstrate a basic extension message on the phone and explain why desktop success does not guarantee Android success.",
+      "acceptance": "Minimal extension and remote debugging function or a reproducible blocker is recorded.",
+      "quiz": [
+        {
+          "question": "Does Firefox desktop API support guarantee Android support?",
+          "options": [
+            "Only if UI is dark",
+            "No",
+            "Yes"
+          ],
+          "correct": 1,
+          "explanation": "Mobile API availability and lifecycle differ."
+        },
+        {
+          "question": "What does remote debugging help inspect?",
+          "options": [
+            "Extension execution and logs on the device",
+            "Private messages without permission",
+            "Git billing"
+          ],
+          "correct": 0,
+          "explanation": "Debugging connects a developer to authorized device execution."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w30",
+      "number": 30,
+      "phase": 8,
+      "title": "Android audio & ASR feasibility",
+      "goal": "Test whether the core pipeline works on mobile.",
+      "concepts": "WASM support; memory pressure; audio lifecycle; timing",
+      "tasks": [
+        "Test audio context/worklet and permitted routing separately",
+        "Load recognition model and measure throughput on device",
+        "Test buffer and synchronization with local fixtures",
+        "Decide full, limited, or unsupported Android feature set"
+      ],
+      "resources": [
+        {
+          "title": "Mozilla — developing Firefox extensions for Android",
+          "url": "https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "MDN — AudioWorklet",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+        },
+        {
+          "title": "Android Developers — performance overview",
+          "url": "https://developer.android.com/topic/performance"
+        }
+      ],
+      "github": "Create a compatibility matrix and ADR; do not merge unsupported assumptions.",
+      "practical": "Demonstrate each subsystem or a reproducible blocker; defend the platform decision.",
+      "acceptance": "Proceed with full mobile functionality only with evidence of supported, reliable behavior.",
+      "quiz": [
+        {
+          "question": "What is the right response if a required mobile API is missing?",
+          "options": [
+            "Redesign or declare the feature unsupported",
+            "Pretend desktop behavior applies",
+            "Disable OS protections"
+          ],
+          "correct": 0,
+          "explanation": "Scope must follow documented and measured capabilities."
+        },
+        {
+          "question": "Why test components independently?",
+          "options": [
+            "Avoid all integration tests",
+            "Increase memory",
+            "Isolate where compatibility fails"
+          ],
+          "correct": 2,
+          "explanation": "Independent tests help identify blockers."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w31",
+      "number": 31,
+      "phase": 8,
+      "title": "Mobile resource optimization",
+      "goal": "Control resource use while retaining useful accuracy.",
+      "concepts": "battery; thermal throttling; ARM; memory; profiling",
+      "tasks": [
+        "Compare ordinary playback with and without extension under similar conditions",
+        "Measure inference throughput, memory and battery trend",
+        "Evaluate smaller models and reduced allocations",
+        "Stop if device gets unusually hot; document trade-offs"
+      ],
+      "resources": [
+        {
+          "title": "Android Developers — performance overview",
+          "url": "https://developer.android.com/topic/performance"
+        },
+        {
+          "title": "Firefox Profiler documentation",
+          "url": "https://profiler.firefox.com/docs/"
+        },
+        {
+          "title": "sherpa-onnx — WebAssembly speech recognition",
+          "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        }
+      ],
+      "github": "Attach paired benchmark results and device conditions; document mobile config separately.",
+      "practical": "Explain why a smaller model can be faster but may miss more words; show a measured comparison.",
+      "acceptance": "Mobile resource limits and observed battery/accuracy trade-offs documented; no sustained instability.",
+      "quiz": [
+        {
+          "question": "What is thermal throttling?",
+          "options": [
+            "A Git merge",
+            "A higher audio sample rate",
+            "Hardware reduces performance to manage temperature"
+          ],
+          "correct": 2,
+          "explanation": "Temperature can affect sustained throughput."
+        },
+        {
+          "question": "Why compare similar test conditions?",
+          "options": [
+            "Remove baseline",
+            "Reduce confounding differences in battery and performance",
+            "Make phone hotter"
+          ],
+          "correct": 1,
+          "explanation": "Matched tests improve interpretation."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w32",
+      "number": 32,
+      "phase": 8,
+      "title": "Android integration & beta",
+      "goal": "Validate supported mobile behavior and shared code boundaries.",
+      "concepts": "orientation; lifecycle; suspension; shared adapters",
+      "tasks": [
+        "Test rotation, tab switches, media switching and interruptions",
+        "Verify settings UI on small screens and recovery after suspension",
+        "Compare desktop and mobile shared modules",
+        "Run independent architecture review if needed; label limitations"
+      ],
+      "resources": [
+        {
+          "title": "Mozilla — developing Firefox extensions for Android",
+          "url": "https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/"
+        },
+        {
+          "title": "MDN — accessibility learning",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+        },
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "MDN — AbortController",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+        }
+      ],
+      "github": "Review platform-specific diff; close issues only with device evidence.",
+      "practical": "Reproduce a lifecycle interruption and show a correct recovery or clear unsupported warning.",
+      "acceptance": "Android beta only if core behavior and status reporting meet the documented scope.",
+      "quiz": [
+        {
+          "question": "Why isolate platform-specific code?",
+          "options": [
+            "Duplicate every file",
+            "Keep shared logic maintainable while handling differences",
+            "Avoid tests"
+          ],
+          "correct": 1,
+          "explanation": "Adapters limit platform-specific complexity."
+        },
+        {
+          "question": "How should below-standard mobile filtering be presented?",
+          "options": [
+            "Experimental or unsupported with explicit limitations",
+            "Guaranteed",
+            "As desktop-equivalent without tests"
+          ],
+          "correct": 0,
+          "explanation": "Users need accurate capability claims."
+        }
+      ],
+      "agent": "Pro candidate",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w33",
+      "number": 33,
+      "phase": 9,
+      "title": "Regression suite",
+      "goal": "Verify all supported features still behave correctly.",
+      "concepts": "regression matrix; coverage; release blockers; device evidence",
+      "tasks": [
+        "Run complete desktop and supported mobile test matrix",
+        "Repeat install, seek, rate, accuracy, privacy and cleanup scenarios",
+        "Compare with historical benchmark results",
+        "Triage regressions by severity and fix only verified causes"
+      ],
+      "resources": [
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "Node.js — test runner",
+          "url": "https://nodejs.org/api/test.html"
+        },
+        {
+          "title": "GitHub Actions quickstart",
+          "url": "https://docs.github.com/en/actions/get-started/quickstart"
+        },
+        {
+          "title": "Mozilla — developing Firefox extensions for Android",
+          "url": "https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/"
+        }
+      ],
+      "github": "Create release milestone, organize issues and mark regressions as blockers; inspect CI artifacts.",
+      "practical": "Select three critical regression scenarios and explain why unit tests alone are insufficient.",
+      "acceptance": "No unresolved critical regressions on supported scope; complete test report.",
+      "quiz": [
+        {
+          "question": "What is regression testing?",
+          "options": [
+            "Checking previously working behavior after changes",
+            "Only testing new features",
+            "Deleting old tests"
+          ],
+          "correct": 0,
+          "explanation": "Regressions are unintended changes to existing behavior."
+        },
+        {
+          "question": "What should a release-blocking test failure do?",
+          "options": [
+            "Be hidden",
+            "Be ignored if UI looks good",
+            "Stop release until resolved or scope explicitly revised"
+          ],
+          "correct": 2,
+          "explanation": "Critical failures require a release decision."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w34",
+      "number": 34,
+      "phase": 9,
+      "title": "Final accuracy audit",
+      "goal": "Assess ambitious release targets using held-out evidence.",
+      "concepts": "sample size; suppression; error distributions; confidence",
+      "tasks": [
+        "Evaluate several hundred independent target events if feasible and many hours of clean audio",
+        "Record detection and full suppression separately; investigate every leak",
+        "Compare alpha and final targets with actual results",
+        "Request focused independent review of failure-prone logic if justified"
+      ],
+      "resources": [
+        {
+          "title": "Google ML Crash Course — precision and recall",
+          "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+        },
+        {
+          "title": "Playwright — writing tests",
+          "url": "https://playwright.dev/docs/writing-tests"
+        },
+        {
+          "title": "MDN — Performance API",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+        }
+      ],
+      "github": "Publish benchmark version and failure categories; link fixes to evidence.",
+      "practical": "Explain why zero misses in ten samples cannot demonstrate 99% reliability.",
+      "acceptance": "Proposed final: ≥99% detection/precision/full suppression, ≤0.2 false events/hour, ≤80 ms steady A/V error; report uncertainty.",
+      "quiz": [
+        {
+          "question": "Why is a small zero-failure sample inadequate?",
+          "options": [
+            "It proves perfection",
+            "It means no test is needed",
+            "It leaves substantial uncertainty about future error rate"
+          ],
+          "correct": 2,
+          "explanation": "Larger diverse samples improve evidence."
+        },
+        {
+          "question": "What is the key product metric?",
+          "options": [
+            "Model file size only",
+            "Complete target-word suppression at output",
+            "Number of commits"
+          ],
+          "correct": 1,
+          "explanation": "User experience depends on output rather than detection alone."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 4,
+      "apiHigh": 6,
+      "difficulty": 5,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w35",
+      "number": 35,
+      "phase": 9,
+      "title": "Documentation, licensing & packaging",
+      "goal": "Prepare a reproducible, maintainable distribution build.",
+      "concepts": "README; license; third-party notices; release packaging",
+      "tasks": [
+        "Write setup, architecture, privacy, security, testing and limitations docs",
+        "Verify dependency and model redistribution terms",
+        "Build from fresh checkout and compare artifacts",
+        "Prepare reviewer source and add-on metadata"
+      ],
+      "resources": [
+        {
+          "title": "Choose a License — licensing overview",
+          "url": "https://choosealicense.com/"
+        },
+        {
+          "title": "Mozilla — Add-on Policies",
+          "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/"
+        },
+        {
+          "title": "Mozilla — signing and distribution",
+          "url": "https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/"
+        },
+        {
+          "title": "GitHub Releases documentation",
+          "url": "https://docs.github.com/en/repositories/releasing-projects-on-github"
+        }
+      ],
+      "github": "Draft release notes; practice tagging and releases; verify no secrets or private fixtures in artifacts.",
+      "practical": "Have a fresh environment follow the README; identify the difference between code and model licenses.",
+      "acceptance": "Reproducible build, complete docs, licenses and truthful privacy declarations.",
+      "quiz": [
+        {
+          "question": "Why verify model redistribution rights separately?",
+          "options": [
+            "GitHub automatically grants rights",
+            "Model and code licenses can differ",
+            "Every model is public domain"
+          ],
+          "correct": 1,
+          "explanation": "Each distributed component can have its own terms."
+        },
+        {
+          "question": "What is a reproducible build goal?",
+          "options": [
+            "A documented process yielding equivalent release outputs",
+            "A one-time manual trick",
+            "A screenshot only"
+          ],
+          "correct": 0,
+          "explanation": "Reproducibility supports review and maintenance."
+        }
+      ],
+      "agent": "Codex",
+      "apiLow": 0,
+      "apiHigh": 0,
+      "difficulty": 3,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    },
+    {
+      "id": "w36",
+      "number": 36,
+      "phase": 9,
+      "title": "Release readiness & handoff",
+      "goal": "Decide whether to release supported scope or continue as prototype.",
+      "concepts": "release candidate; signing; maintenance; incident response",
+      "tasks": [
+        "Run release checklist for accuracy, timing, privacy, security and scope",
+        "Prepare GitHub release and eligible Mozilla submission without assuming approval",
+        "Publish known limitations and support matrix",
+        "Schedule monthly maintenance and write final learning reflection"
+      ],
+      "resources": [
+        {
+          "title": "Mozilla — signing and distribution",
+          "url": "https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/"
+        },
+        {
+          "title": "Mozilla — Add-on Policies",
+          "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/"
+        },
+        {
+          "title": "GitHub Releases documentation",
+          "url": "https://docs.github.com/en/repositories/releasing-projects-on-github"
+        },
+        {
+          "title": "OpenAI — iterative development workflows with Codex",
+          "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex"
+        }
+      ],
+      "github": "Review final PR, tag candidate, inspect release artifacts and document rollback plan.",
+      "practical": "Give a five-minute architecture walkthrough and explain the highest remaining risk; pass final practical review.",
+      "acceptance": "Release only when critical gates pass; Mozilla approval is separate; otherwise publish a clearly labeled prototype or defer.",
+      "quiz": [
+        {
+          "question": "Does packaging guarantee Mozilla approval?",
+          "options": [
+            "No",
+            "Yes",
+            "Only on Android"
+          ],
+          "correct": 0,
+          "explanation": "External review is a separate process."
+        },
+        {
+          "question": "What should happen when a critical gate remains unresolved?",
+          "options": [
+            "Claim full support",
+            "Delete the evidence",
+            "Defer release or narrow supported scope"
+          ],
+          "correct": 2,
+          "explanation": "Release claims must match tested capabilities."
+        }
+      ],
+      "agent": "API review",
+      "apiLow": 3,
+      "apiHigh": 5,
+      "difficulty": 4,
+      "hours": 5,
+      "status": "Not started",
+      "checks": [],
+      "answers": {},
+      "notes": "",
+      "evidence": "",
+      "reflection": "",
+      "actualHours": "",
+      "actualSpend": "",
+      "date": ""
+    }
+  ],
+  "phases": [
+    "Baseline",
+    "Foundations",
+    "Browser feasibility",
+    "Speech recognition",
+    "Audio engine",
+    "Integration",
+    "Accuracy & reliability",
+    "Desktop product",
+    "Android adaptation",
+    "Release preparation"
+  ],
+  "budget": {
+    "proMonths": 3,
+    "api": 30,
+    "reserve": 20
+  },
+  "globalNotes": "",
+  "updated": "",
+  "resources": [
+    {
+      "title": "GitHub Hello World — create a branch, commit and PR",
+      "url": "https://docs.github.com/en/get-started/using-github/hello-world"
+    },
+    {
+      "title": "GitHub Skills — guided practice courses",
+      "url": "https://skills.github.com/"
+    },
+    {
+      "title": "GitHub Docs — getting started with Git",
+      "url": "https://docs.github.com/en/get-started/learning-to-code/getting-started-with-git"
+    },
+    {
+      "title": "Pro Git — chapters 1–3",
+      "url": "https://git-scm.com/book/en/v2"
+    },
+    {
+      "title": "GitHub flow — branches and review",
+      "url": "https://docs.github.com/en/get-started/using-github/github-flow"
+    },
+    {
+      "title": "GitHub Issues documentation",
+      "url": "https://docs.github.com/en/issues"
+    },
+    {
+      "title": "GitHub — reviewing pull requests quickstart",
+      "url": "https://docs.github.com/en/pull-requests/get-started/reviewing-pull-requests-quickstart"
+    },
+    {
+      "title": "GitHub — resolving a merge conflict",
+      "url": "https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/resolving-a-merge-conflict-on-github"
+    },
+    {
+      "title": "GitHub Actions quickstart",
+      "url": "https://docs.github.com/en/actions/get-started/quickstart"
+    },
+    {
+      "title": "GitHub Pages documentation",
+      "url": "https://docs.github.com/en/pages"
+    },
+    {
+      "title": "GitHub Releases documentation",
+      "url": "https://docs.github.com/en/repositories/releasing-projects-on-github"
+    },
+    {
+      "title": "MDN JavaScript Guide — fundamentals, promises and modules",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "title": "MDN Learn web development — JavaScript",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting"
+    },
+    {
+      "title": "TypeScript Handbook — everyday types and narrowing",
+      "url": "https://www.typescriptlang.org/docs/handbook/intro.html"
+    },
+    {
+      "title": "npm — package-lock.json",
+      "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json"
+    },
+    {
+      "title": "MDN — anatomy of a WebExtension",
+      "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Anatomy_of_a_WebExtension"
+    },
+    {
+      "title": "MDN — WebExtension content scripts",
+      "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Content_scripts"
+    },
+    {
+      "title": "MDN — manifest permissions",
+      "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/manifest.json/permissions"
+    },
+    {
+      "title": "Mozilla Extension Workshop — development",
+      "url": "https://extensionworkshop.com/documentation/develop/"
+    },
+    {
+      "title": "MDN — HTMLMediaElement API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement"
+    },
+    {
+      "title": "MDN — MutationObserver",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MutationObserver"
+    },
+    {
+      "title": "Playwright — writing tests",
+      "url": "https://playwright.dev/docs/writing-tests"
+    },
+    {
+      "title": "Node.js — test runner",
+      "url": "https://nodejs.org/api/test.html"
+    },
+    {
+      "title": "MDN — Web Audio API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"
+    },
+    {
+      "title": "MDN — using the Web Audio API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Using_Web_Audio_API"
+    },
+    {
+      "title": "MDN — AudioBuffer",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioBuffer"
+    },
+    {
+      "title": "MDN — AudioWorklet",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioWorklet"
+    },
+    {
+      "title": "MDN — using Web Workers",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers"
+    },
+    {
+      "title": "MDN — MediaElementAudioSourceNode",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/MediaElementAudioSourceNode"
+    },
+    {
+      "title": "MDN — CORS",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS"
+    },
+    {
+      "title": "YouTube Terms of Service",
+      "url": "https://www.youtube.com/t/terms"
+    },
+    {
+      "title": "YouTube API Services developer policies",
+      "url": "https://developers.google.com/youtube/terms/developer-policies"
+    },
+    {
+      "title": "Mozilla — Add-on Policies",
+      "url": "https://extensionworkshop.com/documentation/publish/add-on-policies/"
+    },
+    {
+      "title": "whisper.cpp — models and runtimes",
+      "url": "https://github.com/ggml-org/whisper.cpp"
+    },
+    {
+      "title": "sherpa-onnx — WebAssembly speech recognition",
+      "url": "https://k2-fsa.github.io/sherpa/onnx/wasm/index.html"
+    },
+    {
+      "title": "sherpa-onnx — ASR, VAD and keyword spotting",
+      "url": "https://k2-fsa.github.io/sherpa/onnx/"
+    },
+    {
+      "title": "MDN — WebAssembly",
+      "url": "https://developer.mozilla.org/en-US/docs/WebAssembly"
+    },
+    {
+      "title": "Creative Commons — license types",
+      "url": "https://creativecommons.org/share-your-work/cclicenses/"
+    },
+    {
+      "title": "Google ML Crash Course — precision and recall",
+      "url": "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall"
+    },
+    {
+      "title": "MDN — GainNode",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/GainNode"
+    },
+    {
+      "title": "MDN — AudioParam",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioParam"
+    },
+    {
+      "title": "MDN — OscillatorNode",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/OscillatorNode"
+    },
+    {
+      "title": "MDN — AudioContext.getOutputTimestamp()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/getOutputTimestamp"
+    },
+    {
+      "title": "MDN — typed arrays",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Typed_arrays"
+    },
+    {
+      "title": "MDN — regular expressions",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions"
+    },
+    {
+      "title": "Firefox Profiler documentation",
+      "url": "https://profiler.firefox.com/docs/"
+    },
+    {
+      "title": "MDN — Performance API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Performance_API"
+    },
+    {
+      "title": "MDN — WebExtensions storage",
+      "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage"
+    },
+    {
+      "title": "MDN — accessibility learning",
+      "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility"
+    },
+    {
+      "title": "MDN — AbortController",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+    },
+    {
+      "title": "MDN — extension security best practices",
+      "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Security_best_practices"
+    },
+    {
+      "title": "Mozilla — developing Firefox extensions for Android",
+      "url": "https://extensionworkshop.com/documentation/develop/developing-extensions-for-firefox-for-android/"
+    },
+    {
+      "title": "Android Developers — performance overview",
+      "url": "https://developer.android.com/topic/performance"
+    },
+    {
+      "title": "Mozilla — signing and distribution",
+      "url": "https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/"
+    },
+    {
+      "title": "Choose a License — licensing overview",
+      "url": "https://choosealicense.com/"
+    },
+    {
+      "title": "OpenAI — Codex learning resources",
+      "url": "https://developers.openai.com/learn/codex"
+    },
+    {
+      "title": "OpenAI — iterative development workflows with Codex",
+      "url": "https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex"
+    },
+    {
+      "title": "Anthropic — Claude Code documentation (adult contributor reference)",
+      "url": "https://code.claude.com/docs/en/overview"
+    },
+    {
+      "title": "Anthropic — pricing (adult contributor reference)",
+      "url": "https://platform.claude.com/docs/en/about-claude/pricing"
+    }
+  ]
+}
+</script>
+<div class="shell"><aside class="sidebar"><div class="brand"><div class="logo">PF</div><div><strong>Development Lab</strong><small>PROFANITY FILTER / V1.1</small></div></div><div class="navlabel">Workspace</div><nav class="nav" id="main-nav"></nav><div class="navlabel">Development phases</div><nav class="nav" id="phase-nav"></nav><div class="navlabel">Local workspace</div><p style="font-size:12px;color:#a0b5cb;padding:0 9px">Changes save in this browser when storage is available. Use GitHub sync or export a backup to move between devices.</p><div class="mobile-nav"><label for="mobile-menu" style="position:absolute;left:-10000px">Navigate</label><select id="mobile-menu"></select></div></aside><main class="main"><header class="topbar"><div><span class="eyebrow">Project workspace</span><div class="muted" id="save-status" role="status">Local data</div></div><div class="actions"><button class="small" id="import-btn">Import JSON</button><button class="small" id="export-btn">Export JSON</button><button class="small" id="snapshot-btn">Save updated site</button></div></header><div id="app"></div><p class="footer">Personal planning tool · No analytics or external scripts. GitHub sync is explicit and optional. Links open external documentation. All targets are proposals until measured.</p></main></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden><div class="modal" id="modal" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-header"><h2 id="modal-title">Edit</h2><button id="close-modal" aria-label="Close">Close</button></div><div id="modal-body"></div></div></div><div class="toast" id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), initial=JSON.parse($('initial-data').textContent), KEY='pf-roadmap-v1';
+let state=structuredClone(initial),storageOK=true,route='dashboard',selected='w1',tab='plan',phaseFilter='all',statusFilter='all',query='',toastTimer;
+try{let saved=localStorage.getItem(KEY);if(saved){let s=JSON.parse(saved);validate(s);state=s}}catch(e){storageOK=false}
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeURL=s=>{try{const u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:'#'}catch{return '#'}};
+const done=w=>w.status==='Complete'||w.status==='Reported complete'; const money=v=>'$'+Number(v||0).toFixed(0);const getWeek=id=>state.weeks.find(w=>w.id===id);const phaseName=w=>state.phases[w.phase]||'Contingency';
+function validate(s){if(!s||s.version!==1||!Array.isArray(s.weeks)||!s.weeks.length||!Array.isArray(s.phases)||!Array.isArray(s.resources)||!s.budget||typeof s.title!=='string'||typeof s.start!=='string')throw Error('Invalid roadmap format');let ids=new Set();for(const w of s.weeks){if(!w||typeof w.id!=='string'||ids.has(w.id)||!Number.isFinite(w.number)||typeof w.title!=='string'||!Array.isArray(w.tasks)||!Array.isArray(w.resources)||!Array.isArray(w.quiz)||!Array.isArray(w.checks)||!w.answers||typeof w.answers!=='object')throw Error('Invalid or duplicate weekend record');ids.add(w.id);for(const q of w.quiz){if(!Array.isArray(q.options)||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length)throw Error('Invalid quiz record')}}return s}
+function save(){state.updated=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=true}catch(e){storageOK=false}setStatus()}
+function setStatus(){$('save-status').textContent=storageOK?'Saved in this browser · export for backup':'Browser storage unavailable · export to preserve changes'}
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3200)}
+function dl(name,text,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function dateFor(w){if(w.date)return w.date;if(w.number===0)return '';let d=new Date(state.start+'T12:00:00');if(isNaN(d))return '';d.setDate(d.getDate()+(w.number-1)*7);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function fmtDate(s){let d=new Date(s+'T12:00:00');return isNaN(d)?'Unscheduled':d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+function badge(w){return `<span class="pill ${done(w)?'done':w.status==='Blocked'?'warn':'neutral'}">${esc(w.status)}</span>`}
+function agentBadge(w){return `<span class="pill ${w.agent==='Pro candidate'?'warn':w.agent==='API review'?'':'neutral'}">${esc(w.agent)}</span>`}
+function counts(){let n=state.weeks.length, completed=state.weeks.filter(done).length,answered=0,correct=0,totalQ=0;for(let w of state.weeks){totalQ+=w.quiz.length;w.quiz.forEach((q,i)=>{if(Number.isInteger(w.answers[i])){answered++;if(w.answers[i]===q.correct)correct++}})}return {n,completed,answered,correct,totalQ}}
+const topLinks=[['dashboard','Overview'],['roadmap','Weekend roadmap'],['github','GitHub learning track'],['resources','Resource library'],['budget','AI & budget'],['sync','GitHub sync'],['settings','Project settings']];
+function nav(){let c=counts();$('main-nav').innerHTML=topLinks.map(([r,t])=>`<button data-nav="${r}" class="${route===r?'active':''}">${t}${r==='roadmap'?`<small>${c.completed}/${c.n}</small>`:''}</button>`).join('');$('phase-nav').innerHTML=state.phases.slice(1).map((p,i)=>{let ws=state.weeks.filter(w=>w.phase===i+1);return `<button data-phase="${i+1}" class="${route==='roadmap'&&phaseFilter==i+1?'active':''}"><span>${String(i+1).padStart(2,'0')} · ${esc(p)}</span><small>${ws.filter(done).length}/${ws.length}</small></button>`}).join('');$('mobile-menu').innerHTML=topLinks.map(([r,t])=>`<option value="${r}" ${route===r?'selected':''}>${t}</option>`).join('')+`<option value="week" ${route==='week'?'selected':''}>Current weekend</option>`+state.phases.slice(1).map((p,i)=>`<option value="phase:${i+1}" ${route==='roadmap'&&phaseFilter==i+1?'selected':''}>${esc(p)}</option>`).join('')}
+function go(r){route=r;if(r==='roadmap'){phaseFilter='all';query='';statusFilter='all'}render();window.scrollTo(0,0)}
+function openWeek(id){if(!getWeek(id))return;selected=id;route='week';tab='plan';render();window.scrollTo(0,0)}
+function metric(title,value,sub,progress){return `<div class="card metric"><div class="eyebrow">${esc(title)}</div><strong>${esc(value)}</strong><div class="muted">${esc(sub)}</div>${progress===undefined?'':`<div class="bar"><span style="width:${progress}%"></span></div>`}</div>`}
+function row(w){return `<div class="card week-row" role="button" tabindex="0" data-week="${esc(w.id)}"><div class="wk">W${esc(w.number)}</div><div><h3>${esc(w.title)}</h3><p class="muted">${esc(phaseName(w))} · ${fmtDate(dateFor(w))} · ${esc(w.hours)}h</p></div><div class="end">${badge(w)}${agentBadge(w)}</div><div class="chev">›</div></div>`}
+function dashboard(){let c=counts(),next=state.weeks.find(w=>!done(w))||state.weeks.at(-1),pct=Math.round(c.completed/c.n*100),spent=state.weeks.reduce((s,w)=>s+(Number(w.actualSpend)||0),0);return `<section class="hero"><div class="card"><div class="eyebrow">36-weekend curriculum · living roadmap</div><h1>${esc(state.title)}</h1><p class="lead">Build a Firefox audio profanity filter while learning GitHub, software engineering, browser internals, speech recognition, and real-time audio. One focused development day per weekend.</p><div class="actions" style="margin-top:16px"><button class="primary" data-nav="roadmap">Explore roadmap</button><button data-nav="github">Start GitHub basics</button></div></div><div class="card next"><div class="eyebrow">Next unfinished milestone</div><h2>W${esc(next.number)} · ${esc(next.title)}</h2><p class="muted">${fmtDate(dateFor(next))} · ${esc(next.hours)} hours planned</p><button data-week="${esc(next.id)}">Open weekend →</button></div></section><div class="metrics">${metric('Progress',pct+'%',c.completed+' of '+c.n+' milestones (includes reported W0)',pct)}${metric('Assessments',`${c.answered}/${c.totalQ}`,'Questions answered',c.totalQ?c.answered/c.totalQ*100:0)}${metric('Quiz accuracy',c.answered?Math.round(c.correct/c.answered*100)+'%':'—','Correct answers among attempts')}${metric('Logged AI spend',money(spent),'Actual spend entered manually')}</div><div class="notice"><strong>Baseline:</strong> W0 is marked reported complete based on prior setup reports, not an independent rerun. Audio access, synchronization and Android support remain open feasibility gates. The 36-weekend schedule is a plan, not a promise.</div><div class="section-head"><h2>Development phases</h2><button class="small" data-nav="roadmap">All weekends</button></div><div class="phase-grid">${state.phases.slice(1).map((p,i)=>{let a=state.weeks.filter(w=>w.phase===i+1),n=a.filter(done).length;return `<button class="card phase-card" data-phase="${i+1}"><div class="row"><span class="eyebrow">Phase ${i+1}</span><span class="muted">${n}/${a.length}</span></div><h3>${esc(p)}</h3><span class="muted">${a.length?'W'+a[0].number+'–W'+a.at(-1).number:'No weekends'}</span><div class="bar"><span style="width:${a.length?n/a.length*100:0}%"></span></div></button>`}).join('')}</div><div class="section-head"><h2>Upcoming work</h2></div><div class="week-list">${state.weeks.filter(w=>!done(w)).slice(0,4).map(row).join('')||'<div class="empty">All milestones marked complete.</div>'}</div><div class="section-head"><h2>Critical decision gates</h2></div><div class="card"><div class="tablewrap"><table><thead><tr><th>Weekend</th><th>Decision</th><th>Evidence needed</th></tr></thead><tbody>${[[8,'YouTube integration','Permitted media access and policy scope'],[12,'Speech engine','Latency, accuracy, licensing and browser runtime'],[20,'Synchronization','Measured audio/video alignment'],[30,'Mobile feasibility','Supported Android APIs and resource measurements'],[36,'Release','Tested functionality and truthful claims']].map(([n,t,e])=>`<tr><td><button class="small" data-week="w${n}">W${n}</button></td><td>${t}</td><td>${e}</td></tr>`).join('')}</tbody></table></div></div>`}
+function filtered(){return state.weeks.filter(w=>(phaseFilter==='all'||String(w.phase)===phaseFilter)&&(statusFilter==='all'||w.status===statusFilter)&&(!query||[w.title,w.goal,w.concepts,w.github,...w.tasks].join(' ').toLowerCase().includes(query.toLowerCase())))}
+function roadmap(){return `<div class="section-head" style="margin-top:0"><div><div class="eyebrow">Curriculum & milestones</div><h1>Weekend roadmap</h1></div><button class="primary" id="add-week">+ Add weekend</button></div><p class="muted" style="margin-bottom:14px">${state.start?'Planned Saturdays begin '+fmtDate(state.start)+'.':'Set your first development Saturday in Project settings.'} Use the filters to navigate; each weekend is fully editable.</p><div class="filters"><input id="search" placeholder="Search topics, tasks, GitHub skills…" value="${esc(query)}" aria-label="Search weekends"><select id="phase-filter" aria-label="Phase"><option value="all">All phases</option>${state.phases.map((p,i)=>`<option value="${i}" ${String(i)===phaseFilter?'selected':''}>${esc(p)}</option>`).join('')}</select><select id="status-filter" aria-label="Status"><option value="all">All statuses</option>${['Not started','In progress','Blocked','Complete','Reported complete'].map(s=>`<option ${s===statusFilter?'selected':''}>${s}</option>`).join('')}</select></div><p class="muted" id="results-count">${filtered().length} weekends</p><div class="week-list" id="week-results" style="margin-top:8px">${filtered().map(row).join('')||'<div class="card empty">No matches.</div>'}</div>`}
+function resourcesHTML(rs){return rs.map(r=>`<div class="res"><a href="${esc(safeURL(r.url))}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a><span class="muted">${esc(safeURL(r.url)==='#'?'Invalid URL':new URL(safeURL(r.url)).hostname)}</span></div>`).join('')||'<p class="muted">No resources yet. Edit this weekend to add them.</p>'}
+function dayPlan(){return `<div class="days"><div><span>30 min</span><p>Review the issue, last session and acceptance criteria.</p></div><div><span>45 min</span><p>Study primary documentation and explain concepts in your own words.</p></div><div><span>30 min</span><p>Plan the implementation, GitHub branch and tests.</p></div><div><span>120 min</span><p>Implement with Codex in focused changes, including breaks as needed.</p></div><div><span>45 min</span><p>Run tests and diagnose failures.</p></div><div><span>30 min</span><p>Complete assessment, review diff, commit and record next steps.</p></div></div><p class="muted" style="margin-top:12px">Five hours of focused work; add breaks separately. Scale the implementation block for a shorter or longer day.</p>`}
+function weekView(){let w=getWeek(selected)||state.weeks[0],i=state.weeks.indexOf(w),c=w.checks.filter((x,j)=>x&&j<w.tasks.length).length;return `<div class="detail-head"><div class="actions" style="justify-content:space-between"><button class="small" data-nav="roadmap">← Roadmap</button><div class="actions"><button class="small" data-week="${esc(state.weeks[i-1]?.id||w.id)}" ${i===0?'disabled':''}>Previous</button><button class="small" data-week="${esc(state.weeks[i+1]?.id||w.id)}" ${i===state.weeks.length-1?'disabled':''}>Next</button><button class="primary small" id="edit-week">Edit weekend</button></div></div><div class="eyebrow" style="margin-top:18px">Weekend ${esc(w.number)} · ${esc(phaseName(w))}</div><h1>${esc(w.title)}</h1><p>${esc(w.goal)}</p><div class="detail-meta"><div><span class="eyebrow">Date</span><strong>${fmtDate(dateFor(w))}</strong></div><div><span class="eyebrow">Planned time</span><strong>${esc(w.hours)} hours</strong></div><div><span class="eyebrow">Difficulty</span><strong>${esc(w.difficulty)}/5</strong></div><div><span class="eyebrow">Agent</span><strong>${agentBadge(w)}</strong></div><div><span class="eyebrow">Status</span><strong>${badge(w)}</strong></div></div></div><div class="tabs">${[['plan','Plan & tasks'],['learn','Learning & GitHub'],['quiz','Assessment'],['log','Journal & evidence']].map(([v,t])=>`<button data-tab="${v}" class="${tab===v?'active':''}">${t}</button>`).join('')}</div>${tab==='plan'?`<div class="detail-grid"><div class="stack"><div class="card"><div class="section-head" style="margin:0 0 10px"><h3>Development checklist</h3><span class="muted">${c}/${w.tasks.length}</span></div><div class="bar"><span style="width:${w.tasks.length?100*c/w.tasks.length:0}%"></span></div>${w.tasks.map((t,j)=>`<label class="checkrow ${w.checks[j]?'checked':''}"><input type="checkbox" data-check="${j}" ${w.checks[j]?'checked':''}><span>${esc(t)}</span></label>`).join('')}</div><div class="card"><h3>Acceptance criteria</h3><p>${esc(w.acceptance)}</p><p class="muted" style="margin-top:8px">Mark complete only after reviewing evidence and the practical assessment. A documented failed experiment can count as a milestone if the goal was feasibility.</p></div><div class="card"><h3>Suggested five-hour day</h3>${dayPlan()}</div></div><div class="stack"><div class="card"><h3>Update status</h3><select id="week-status" aria-label="Weekend status">${['Not started','In progress','Blocked','Complete','Reported complete'].map(s=>`<option ${s===w.status?'selected':''}>${s}</option>`).join('')}</select><p class="muted" style="margin-top:9px">Task completion does not automatically mark a milestone complete.</p></div><div class="card"><h3>AI assignment</h3><p>${esc(w.agent==='Codex'?'Codex is the primary developer; no additional Claude spending planned.':w.agent==='API review'?`Codex leads. Optional focused independent review by eligible adult contributor; proposed allocation ${money(w.apiLow)}–${money(w.apiHigh)}.`:'Codex leads. Optional sustained independent review in a planned adult-contributor subscription window; purchase only if measured need justifies it.')}</p><p class="muted" style="margin-top:9px">Claude is optional; no milestone requires it. See AI & budget.</p></div><div class="card"><h3>Phone-directed work</h3><p>Study resources, dictate the issue, review the diff and test logs, and fill the journal from your phone. Physical audio, device or browser tests require access to the actual test environment.</p></div></div></div>`:tab==='learn'?`<div class="detail-grid"><div class="stack"><div class="card"><h3>Concepts to learn</h3><p>${esc(w.concepts)}</p><p class="muted" style="margin-top:10px">Read with a purpose: explain each concept, find a real example in this weekend's code, and record any unresolved question.</p></div><div class="card"><h3>Documentation & tutorials</h3>${resourcesHTML(w.resources)}</div><div class="card"><h3>GitHub practice</h3><p>${esc(w.github)}</p><p class="muted" style="margin-top:10px">Do the review yourself before approving AI-generated changes. Practice risky Git operations only in a sandbox.</p><button class="small" style="margin-top:12px" data-nav="github">Open beginner GitHub track</button></div></div><div class="stack"><div class="card"><h3>Study method</h3><p>1. Read the introductory sections.<br>2. Reproduce a minimal example.<br>3. Explain how it applies here.<br>4. Ask Codex to critique your explanation.<br>5. Complete the quiz and practical task.</p></div><div class="card"><h3>Codex tutor prompt</h3><p class="muted">“Teach me ${esc(w.concepts)} at a beginner-friendly level using this weekend's actual code. Ask me to explain the design before generating a solution. Show how to verify the result and identify what could fail.”</p><button class="small" id="copy-tutor" style="margin-top:10px">Copy prompt</button></div></div></div>`:tab==='quiz'?quizView(w):logView(w)}`}
+function quizView(w){let answered=w.quiz.filter((q,i)=>Number.isInteger(w.answers[i])).length,correct=w.quiz.filter((q,i)=>w.answers[i]===q.correct).length;return `<div class="detail-grid"><div class="stack"><div class="card"><div class="section-head" style="margin:0 0 12px"><h3>Knowledge check</h3><span class="pill">${correct}/${w.quiz.length} correct · ${answered} answered</span></div><p class="muted" style="margin-bottom:15px">Choose an answer for immediate feedback. Retake any question; this is a formative self-check, not a proctored exam.</p>${w.quiz.map((q,i)=>`<div class="quiz"><h4>${i+1}. ${esc(q.question)}</h4>${q.options.map((o,j)=>`<label class="option ${w.answers[i]===j?'selected':''}"><input type="radio" name="q${i}" data-q="${i}" value="${j}" ${w.answers[i]===j?'checked':''}>${esc(o)}</label>`).join('')}${Number.isInteger(w.answers[i])?`<div class="feedback ${w.answers[i]===q.correct?'correct':'incorrect'}"><strong>${w.answers[i]===q.correct?'Correct.':'Review this concept.'}</strong> ${esc(q.explanation)}${w.answers[i]===q.correct?'':` Correct answer: ${esc(q.options[q.correct])}.`}</div>`:''}</div>`).join('')||'<p>No quiz yet. Add questions in Edit weekend.</p>'}<button class="small" id="reset-quiz" style="margin-top:15px">Clear quiz answers</button></div><div class="card"><h3>Practical assessment</h3><p>${esc(w.practical)}</p><p class="muted" style="margin-top:12px">Rubric: explain the concept, reproduce the result, point to the supporting code or logs, and identify at least one limitation.</p><label class="checkrow"><input type="checkbox" id="practical-pass" ${w.practicalPass?'checked':''}><span>Practical assessment reviewed and passed</span></label></div></div><div class="stack"><div class="card"><h3>Mastery standard</h3><p>Answer both questions correctly and complete the hands-on assessment. If you miss a concept, reread the linked documentation and retry without notes.</p><div class="bar"><span style="width:${w.quiz.length?correct/w.quiz.length*100:0}%"></span></div></div><div class="card"><h3>Teach-back challenge</h3><p>Explain this weekend's architecture to someone unfamiliar with it, using a real example and one test that would catch a failure.</p><p class="muted" style="margin-top:10px">Record your response in Journal & evidence.</p></div></div></div>`}
+function logView(w){return `<div class="detail-grid"><div class="stack"><div class="card"><h3>Session journal</h3><div class="field"><label for="notes">Progress, decisions and blockers</label><textarea id="notes" data-field="notes" placeholder="What worked? What failed? What needs to change?">${esc(w.notes)}</textarea></div><div class="field"><label for="evidence">Evidence / links / commit hashes</label><textarea id="evidence" data-field="evidence" placeholder="PR URL, test result, benchmark, issue number…">${esc(w.evidence)}</textarea></div><div class="field"><label for="reflection">Learning reflection</label><textarea id="reflection" data-field="reflection" placeholder="Explain what you learned in your own words and what still needs practice.">${esc(w.reflection)}</textarea></div><div class="formgrid"><div class="field"><label for="actual-hours">Actual hours</label><input id="actual-hours" type="number" min="0" step="0.25" data-field="actualHours" value="${esc(w.actualHours)}"></div><div class="field"><label for="actual-spend">Actual additional AI spend ($)</label><input id="actual-spend" type="number" min="0" step="0.01" data-field="actualSpend" value="${esc(w.actualSpend)}"></div></div><p class="muted">Journal fields save on input. Do not store API keys, passwords or private recordings.</p></div></div><div class="stack"><div class="card"><h3>Weekend handoff</h3><p>Before ending the session, record the completed work, current branch or PR, tests executed, unresolved blockers, decisions and next priority.</p><button id="copy-handoff" class="small" style="margin-top:12px">Copy weekend handoff</button></div><div class="card"><h3>AI collaboration rules</h3><p>Use separate feature branches for experiments. Review the actual diff, run tests, and do not merge two agents' overlapping changes without reconciling them.</p></div></div></div>`}
+function github(){return `<div class="detail-head"><div class="eyebrow">Beginner-first learning path</div><h1>GitHub from the ground up</h1><p>Start in a disposable practice repository. Build enough confidence to supervise Codex, review changes, and maintain the project yourself.</p></div><div class="notice">You do not need to memorize terminal syntax. Learn what each operation does and practice it in the browser first. Never commit credentials, private audio, API keys or personal information.</div><div class="section-head"><h2>Guided bootcamp</h2></div><div class="stack">${[[1,'Repositories, branches, commits and PRs','Complete Hello World and the Introduction to GitHub course; create and merge one practice PR.','You can point to main, a branch, a commit and a PR and describe their differences.'],[2,'Git versus GitHub; clone, status and diff','Inspect a local sandbox with Codex; explain the output of git status, git log and git diff.','You can identify what changed and which branch you are on.'],[3,'Issues, task descriptions and draft PRs','Write a bug issue with expected/actual behavior, create a branch and link the draft PR.','A reviewer can reproduce the issue using your description.'],[4,'Code review, conflicts and CI','Review Files changed, request a change, resolve a harmless sandbox conflict and inspect an Actions run.','You can explain why a test failed and why both sides of a conflict need review.'],[12,'Architecture decisions and evidence','Compare benchmark results, review an ADR and inspect the exact commit that produced them.','You can trace a decision to its measured evidence.'],[28,'Release gates and security','Use issues and a milestone for blockers; inspect a release diff and verify permission changes.','You can distinguish a tested beta from a production release.'],[35,'Tags, releases and maintenance','Draft a release, inspect artifacts, verify reproducible instructions and identify a rollback commit.','You can explain a tag vs a branch and what must be reviewed before release.']].map(([n,t,d,a])=>`<div class="card"><div class="row" style="display:flex;justify-content:space-between;gap:10px"><div><div class="eyebrow">Weekend ${n}</div><h3>${t}</h3></div><button class="small" data-week="w${n}">Open W${n}</button></div><p>${d}</p><p class="muted" style="margin-top:8px"><strong>Pass:</strong> ${a}</p></div>`).join('')}</div><div class="section-head"><h2>Essential GitHub resources</h2></div><div class="card">${resourcesHTML(state.resources.filter(r=>/GitHub|Pro Git/.test(r.title)))}</div><div class="section-head"><h2>Core workflow to repeat every weekend</h2></div><div class="card"><p><strong>Issue → branch → small changes → commit → pull request → tests → review → merge → record progress.</strong></p><p class="muted" style="margin-top:8px">A commit is a saved revision. A branch is a parallel line of work. A pull request proposes changes to merge. CI runs automated checks. GitHub is the remote collaboration platform; Git is the version-control system.</p></div>`}
+function library(){return `<div class="section-head" style="margin-top:0"><div><div class="eyebrow">Primary documentation</div><h1>Resource library</h1></div><button class="primary" id="edit-resources">Edit library</button></div><p class="muted" style="margin-bottom:14px">Resources are also assigned to individual weekends. Start with the relevant sections rather than reading every manual cover to cover.</p><div class="card">${resourcesHTML(state.resources)}</div>`}
+function budget(){let b=state.budget,total=b.proMonths*20+Number(b.api)+Number(b.reserve),api=state.weeks.filter(w=>w.agent==='API review');return `<div class="detail-head"><div class="eyebrow">Optional specialist review</div><h1>AI strategy & budget</h1><p>Codex remains the primary coding agent. Additional spending is optional and contingent on actual complexity.</p></div><div class="notice"><strong>Eligibility:</strong> Claude is an optional role for an eligible adult contributor working independently under Anthropic's applicable terms. This curriculum requires neither a Claude account nor paid API access from the learner. Do not share accounts or credentials. The Codex-only path remains complete.</div><div class="section-head"><h2>Planning estimate</h2></div><div class="metrics">${metric('Codex','$0','Additional cost within existing allowance')}${metric('Claude plan',money(b.proMonths*20),'Illustrative $20/month assumption')}${metric('API allocation',money(b.api),'Focused optional reviews')}${metric('Total reserve',money(total),'Includes miscellaneous reserve')}</div><div class="detail-grid"><div class="stack"><div class="card"><h3>Budget assumptions (editable)</h3><div class="field"><label>Potential subscription months</label><input type="number" min="0" max="12" id="pro-months" value="${esc(b.proMonths)}"></div><div class="field"><label>API review allocation ($)</label><input type="number" min="0" id="api-budget" value="${esc(b.api)}"></div><div class="field"><label>Other reserve ($)</label><input type="number" min="0" id="reserve-budget" value="${esc(b.reserve)}"></div><button class="primary small" id="save-budget">Update budget</button><p class="muted" style="margin-top:10px">Planning assumptions only; actual costs, usage limits and availability may change. No purchase is initiated here.</p></div><div class="card"><h3>Pay-as-you-go review candidates</h3><div class="tablewrap"><table><thead><tr><th>Weekend</th><th>Assignment</th><th>Reserve</th></tr></thead><tbody>${api.map(w=>`<tr><td><button class="small" data-week="${esc(w.id)}">W${w.number}</button></td><td>${esc(w.title)}</td><td>${money(w.apiLow)}–${money(w.apiHigh)}</td></tr>`).join('')}</tbody></table></div><p class="muted" style="margin-top:10px">Current planned review range: ${money(api.reduce((s,w)=>s+Number(w.apiLow||0),0))}–${money(api.reduce((s,w)=>s+Number(w.apiHigh||0),0))}. A reviewer can inspect selected code, tests and a narrow question rather than the entire repo.</p></div></div><div class="stack"><div class="card"><h3>Potential subscription windows</h3><p><strong>W13–16:</strong> buffering, timestamp mapping, mute/bleep engine.</p><p><strong>W17–20:</strong> recognition integration, deadlines and synchronization.</p><p><strong>W29–32:</strong> Android only if complex compatibility or performance issues justify sustained review.</p><div class="callout">Decision rule: use a small focused review when the need is isolated; consider a plan only if several substantial reviews are needed within one billing period. Verify current eligibility, terms, pricing and limits independently.</div></div><div class="card"><h3>Official references</h3>${resourcesHTML(state.resources.filter(r=>/OpenAI|Anthropic/.test(r.title)))}</div></div></div>`}
+function settings(){return `<div class="detail-head"><div class="eyebrow">Manage the living roadmap</div><h1>Project settings</h1><p>Change the schedule, maintain notes, and export the full editable state.</p></div><div class="detail-grid"><div class="stack"><div class="card"><h3>General</h3><div class="field"><label for="project-title">Project title</label><input id="project-title" value="${esc(state.title)}"></div><div class="field"><label for="start-date">First development Saturday (W1)</label><input type="date" id="start-date" value="${esc(state.start)}"></div><p class="muted" style="margin-bottom:12px">Changing the start date shifts automatically calculated dates. Individual weekend overrides are preserved. To account for skipped weekends, edit a date or adjust the schedule.</p><button class="primary small" id="save-settings">Save settings</button></div><div class="card"><h3>Project-wide notes & decisions</h3><textarea id="global-notes" placeholder="Record new requirements, risks or schedule changes…">${esc(state.globalNotes)}</textarea><p class="muted" style="margin-top:8px">Saved as you type.</p></div></div><div class="stack"><div class="card"><h3>Backups & collaboration</h3><p>Export JSON and upload it in a future ChatGPT conversation to revise the roadmap without losing progress. Save updated site creates a new standalone HTML file with your current data embedded.</p><div class="actions" style="margin-top:12px"><button id="export2">Export JSON</button><button id="snapshot2">Save site</button></div><p class="muted" style="margin-top:12px">Browser storage is device-specific. Use GitHub sync to push and pull progress from a private repository, or export a backup.</p></div><div class="card"><h3>Hosting & cross-device sync</h3><p>Publish only the original, clean dashboard to a static host. Keep progress in a separate private repository. Use the GitHub sync page to connect.</p><button data-nav="sync" style="margin-top:12px">Open GitHub sync</button>${resourcesHTML(state.resources.filter(r=>/GitHub Pages/.test(r.title)))}</div></div></div>`}
+function render(){nav();$('app').innerHTML=({dashboard,roadmap,week:weekView,github,resources:library,budget,settings,sync:syncPage}[route]||dashboard)();setStatus()}
+function modal(title,body){$('modal-title').textContent=title;$('modal-body').innerHTML=body;$('modal').hidden=false;$('close-modal').focus()}
+function closeModal(){$('modal').hidden=true;$('modal-body').innerHTML=''}
+const field=(label,id,val,area=false,type='text')=>`<div class="field"><label for="${id}">${label}</label>${area?`<textarea id="${id}">${esc(val)}</textarea>`:`<input id="${id}" type="${type}" value="${esc(val)}">`}</div>`;
+function editWeek(w,isNew=false){modal(isNew?'Add a weekend':'Edit weekend',`<form id="week-edit-form" data-id="${esc(w.id)}" data-new="${isNew}">${field('Weekend title','e-title',w.title)}${field('Objective','e-goal',w.goal,true)}<div class="formgrid">${field('Weekend number','e-num',w.number,false,'number')}<div class="field"><label>Phase</label><select id="e-phase">${state.phases.map((p,i)=>`<option value="${i}" ${i===w.phase?'selected':''}>${esc(p)}</option>`).join('')}</select></div>${field('Date override (optional)','e-date',w.date,false,'date')}${field('Hours planned','e-hours',w.hours,false,'number')}${field('Difficulty (1–5)','e-difficulty',w.difficulty,false,'number')}<div class="field"><label>AI allocation</label><select id="e-agent">${['Codex','API review','Pro candidate'].map(a=>`<option ${a===w.agent?'selected':''}>${a}</option>`).join('')}</select></div>${field('API reserve low ($)','e-low',w.apiLow,false,'number')}${field('API reserve high ($)','e-high',w.apiHigh,false,'number')}</div>${field('Concepts to learn','e-concepts',w.concepts,true)}${field('Checklist — one task per line','e-tasks',w.tasks.join('\n'),true)}${field('GitHub practice','e-github',w.github,true)}${field('Practical assessment','e-practical',w.practical,true)}${field('Acceptance criteria','e-acceptance',w.acceptance,true)}${field('Resources — one per line: Title | https://URL','e-resources',w.resources.map(r=>r.title+' | '+r.url).join('\n'),true)}${field('Quiz questions (JSON; correct is zero-based option index)','e-quiz',JSON.stringify(w.quiz,null,2),true)}<p class="muted" style="margin-bottom:12px">Changing checklist tasks resets task checkmarks. Changing quiz questions resets quiz answers. Journal and status are retained. Existing weekend IDs stay stable.</p><div class="actions"><button type="submit" class="primary">Save weekend</button>${isNew?'':`<button type="button" class="danger" id="delete-week">Delete weekend</button>`}</div><p id="edit-error" role="alert" style="color:#c45e50;margin-top:10px"></p></form>`)}
+function parseResources(v){return v.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>{let j=s.lastIndexOf('|');if(j<0)throw Error('Use Title | https://URL for each resource.');let title=s.slice(0,j).trim(),url=s.slice(j+1).trim();if(!title||safeURL(url)==='#')throw Error('Resource requires a title and http(s) URL.');return {title,url}})}
+function newWeek(){let n=Math.max(...state.weeks.map(w=>w.number))+1;return {id:'w-'+Date.now(),number:n,phase:9,title:'New milestone',goal:'',concepts:'',tasks:[],resources:[],github:'',practical:'',acceptance:'',quiz:[],agent:'Codex',apiLow:0,apiHigh:0,difficulty:3,hours:5,status:'Not started',checks:[],answers:{},notes:'',evidence:'',reflection:'',actualHours:'',actualSpend:'',date:''}}
+function exportJSON(){dl('profanity-filter-roadmap.json',JSON.stringify(state,null,2),'application/json');toast('JSON backup prepared')}
+function snapshot(){// Use the pristine template captured at startup, not the rendered DOM.
+ let text=sourceHTML.replace(/(<script type="application\/json" id="initial-data">)[\s\S]*?(<\/script>)/,(_,a,b)=>a+JSON.stringify(state).replace(/</g,'\\u003c')+b);dl('profanity-filter-roadmap-updated.html',text,'text/html');toast('Updated site prepared')}
+async function copy(s){try{await navigator.clipboard.writeText(s);toast('Copied')}catch{let t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();let ok=document.execCommand('copy');t.remove();toast(ok?'Copied':'Clipboard unavailable; use export instead')}}
+
+// Explicit private GitHub repository synchronization. No secrets are persisted.
+const SYNC_KEY='pf-roadmap-sync-v1';
+let syncCfg={repo:'',branch:'main',path:'roadmap/progress.json'}, syncBase={}, syncToken='', syncBusy=false, syncMsg='Not connected. Your local roadmap is unchanged.';
+try{let x=JSON.parse(localStorage.getItem(SYNC_KEY)||'{}'); if(x.cfg)syncCfg=x.cfg;if(x.base)syncBase=x.base}catch{}
+function saveSyncMeta(){try{localStorage.setItem(SYNC_KEY,JSON.stringify({cfg:syncCfg,base:syncBase}))}catch{}}
+function syncPage(){return `<div class="detail-head"><div class="eyebrow">Cross-device collaboration</div><h1>GitHub sync</h1><p>Version-control progress, quizzes, notes and roadmap edits in a private repository. Sync is manual so changes are never silently overwritten.</p></div><div class="detail-grid"><div class="stack"><div class="card"><h3>Private data repository</h3><p class="muted">Use a dedicated private repository. Do not use the public website repository for personal progress.</p>${field('Repository (owner/name)','sync-repo',syncCfg.repo)}${field('Branch','sync-branch',syncCfg.branch)}${field('Progress file path','sync-path',syncCfg.path)}<div class="field"><label for="sync-token">Fine-grained GitHub token (this tab only)</label><input id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="Enter token locally; never paste it into chat"><p class="muted">Restrict it to the private progress repository with Contents read/write permission and a short expiration. The token is not saved or exported.</p></div><div class="actions"><button class="primary" id="sync-pull">Pull from GitHub</button><button id="sync-push">Push to GitHub</button><button id="sync-clear">Clear token</button></div><p class="muted" id="sync-message" role="status" style="white-space:pre-wrap;margin-top:12px">${esc(syncMsg)}</p></div><div class="card"><h3>Typical workflow</h3><p>On a new device, pull first. Edit the roadmap, take quizzes and record evidence. Push when finished. On your other device, pull before editing. If the remote file changed since your last pull or push, the dashboard refuses to overwrite it; export your local work before reconciling the two versions.</p><div class="actions" style="margin-top:12px"><button id="export2">Export local backup</button></div></div></div><div class="stack"><div class="card"><h3>Initial setup</h3><ol><li>Create or select a dedicated private GitHub repository with an initial commit.</li><li>Create a fine-grained token scoped only to that repository.</li><li>Enter the repository, branch, progress path and token here.</li><li>Push to initialize a missing progress file, or pull an existing one.</li></ol><p><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens" target="_blank" rel="noopener noreferrer">GitHub token documentation</a> · <a href="https://docs.github.com/en/rest/repos/contents" target="_blank" rel="noopener noreferrer">Contents API</a></p></div><div class="card"><h3>Hosting the dashboard</h3><p>Upload the original HTML as <code>index.html</code> in a separate public website repository, then enable GitHub Pages in Settings → Pages. Never publish a saved HTML snapshot containing personal progress. The static website is public; the private progress repository is not.</p><p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener noreferrer">Create a GitHub Pages site</a></p><p class="muted">The hosted dashboard does not contain a server or OAuth app. You must connect your private repository on each device. Keep the token private and use only a trusted copy of this dashboard.</p></div></div></div>`}
+function syncStatus(msg){syncMsg=msg;let el=$('sync-message');if(el)el.textContent=msg;for(let id of ['sync-pull','sync-push','sync-clear'])if($(id))$(id).disabled=syncBusy;}
+function syncParams(){let repo=$('sync-repo').value.trim(),branch=$('sync-branch').value.trim(),path=$('sync-path').value.trim();let entered=$('sync-token').value.trim();if(entered)syncToken=entered;$('sync-token').value='';if(!/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)||!branch||!path||path.split('/').some(p=>!p||p==='.'||p==='..'))throw Error('Enter owner/name, a valid branch and a relative file path.');if(!syncToken)throw Error('Enter a fine-grained token locally.');syncCfg={repo,branch,path};saveSyncMeta();return {repo,branch,path,token:syncToken,key:JSON.stringify([repo.toLowerCase(),branch,path])}}
+async function ghReq(url,token,opts={}){let r=await fetch('https://api.github.com'+url,{...opts,headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,'X-GitHub-Api-Version':'2022-11-28',...(opts.body?{'Content-Type':'application/json'}:{})},cache:'no-store',redirect:'error'});let data=await r.json().catch(()=>({}));return {status:r.status,ok:r.ok,data}}
+function encode64(str){let bytes=new TextEncoder().encode(str),parts=[];for(let i=0;i<bytes.length;i+=8192)parts.push(String.fromCharCode(...bytes.subarray(i,i+8192)));return btoa(parts.join(''))}
+function decode64(str){return new TextDecoder().decode(Uint8Array.from(atob(str.replace(/\s/g,'')),x=>x.charCodeAt(0)))}
+async function syncRun(action){if(syncBusy)return;syncBusy=true;syncStatus('Checking repository and remote revision…');try{let c=syncParams(),root='/repos/'+c.repo.split('/').map(encodeURIComponent).join('/');let repo=await ghReq(root,c.token);if(!repo.ok)throw Error('Repository check failed (HTTP '+repo.status+'). Check access and repository name.');if(repo.data.private!==true||repo.data.visibility==='public')throw Error('Refusing to sync to a non-private repository.');let branch=await ghReq(root+'/branches/'+encodeURIComponent(c.branch),c.token);if(!branch.ok)throw Error('Branch not accessible (HTTP '+branch.status+'). Initialize the repository first.');let url=root+'/contents/'+c.path.split('/').map(encodeURIComponent).join('/'), remote=await ghReq(url+'?ref='+encodeURIComponent(c.branch),c.token);if(!remote.ok&&remote.status!==404)throw Error('Read failed (HTTP '+remote.status+').');if(remote.ok&&(remote.data.type!=='file'||remote.data.encoding!=='base64'||!remote.data.sha||typeof remote.data.content!=='string'))throw Error('Remote path is not a supported progress file.');if(action==='pull'){if(!remote.ok)throw Error('No progress file yet. Use Push to initialize it.');let incoming=validate(JSON.parse(decode64(remote.data.content)));if(!confirm('Replace local roadmap with the private GitHub version? Export a local backup first if you have unsynced work.')){syncStatus('Pull canceled; local data unchanged.');return}state=incoming;syncBase[c.key]=remote.data.sha;saveSyncMeta();selected=state.weeks[0].id;save();syncStatus('Pulled successfully. Local progress now matches GitHub.');render();return}if(remote.ok&&syncBase[c.key]!==remote.data.sha)throw Error('Remote version differs or has not been pulled on this device. Export local backup, then pull and reconcile before pushing.');if(!remote.ok&&syncBase[c.key])throw Error('Remote progress file was removed. Resolve in GitHub before pushing.');if(!confirm('Commit this roadmap and all notes to the selected private GitHub repository?')){syncStatus('Push canceled.');return}let payload={message:'Update development lab progress',content:encode64(JSON.stringify(state,null,2)),branch:c.branch};if(remote.ok)payload.sha=remote.data.sha;let result=await ghReq(url,c.token,{method:'PUT',body:JSON.stringify(payload)});if(!result.ok)throw Error('Push failed (HTTP '+result.status+'). Remote data was not confirmed changed.');if(!result.data.content?.sha)throw Error('GitHub did not return a file revision. Pull before retrying.');syncBase[c.key]=result.data.content.sha;saveSyncMeta();syncStatus('Pushed successfully. Commit: '+(result.data.commit?.sha||'confirmed'));}catch(err){syncStatus('Sync not completed: '+err.message)}finally{syncBusy=false;syncStatus(syncMsg)}}
+document.addEventListener('click',e=>{let id=e.target.closest('button')?.id;if(id==='sync-pull')syncRun('pull');if(id==='sync-push')syncRun('push');if(id==='sync-clear'){syncToken='';if($('sync-token'))$('sync-token').value='';syncStatus('Token cleared from this tab.')}});
+
+const sourceHTML='<!doctype html>\n'+document.documentElement.outerHTML;
+$('export-btn').onclick=exportJSON;$('snapshot-btn').onclick=snapshot;$('import-btn').onclick=()=>$('import-file').click();$('close-modal').onclick=closeModal;$('mobile-menu').onchange=e=>{let v=e.target.value;if(v.startsWith('phase:')){route='roadmap';phaseFilter=v.split(':')[1];statusFilter='all';query='';render()}else go(v)};
+$('import-file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let s=validate(JSON.parse(await f.text()));if(confirm('Replace the current roadmap with this backup? Export current changes first if needed.')){state=s;selected=state.weeks[0].id;save();go('dashboard');toast('Roadmap imported')}}catch(err){toast('Import failed: '+err.message)}e.target.value=''};
+document.addEventListener('click',e=>{let el=e.target.closest('button,[data-week]');if(!el||el.disabled)return;let id=el.id;if(el.dataset.nav){go(el.dataset.nav);return}if(el.dataset.phase!==undefined){route='roadmap';phaseFilter=el.dataset.phase;query='';statusFilter='all';render();window.scrollTo(0,0);return}if(el.dataset.week){openWeek(el.dataset.week);return}if(el.dataset.tab){tab=el.dataset.tab;render();return}let w=getWeek(selected);switch(id){case'edit-week':editWeek(w);break;case'add-week':editWeek(newWeek(),true);break;case'delete-week':if(state.weeks.length>1&&confirm('Delete this weekend and its progress?')){state.weeks=state.weeks.filter(a=>a.id!==selected);save();closeModal();go('roadmap');toast('Weekend deleted')}break;case'reset-quiz':w.answers={};save();render();break;case'copy-tutor':copy(`Teach me ${w.concepts} at a beginner-friendly level using this weekend's actual code. Ask me to explain the design before generating a solution. Show how to verify it and what could fail.`);break;case'copy-handoff':copy(`W${w.number}: ${w.title}\nStatus: ${w.status}\nTasks: ${w.tasks.map((t,i)=>(w.checks[i]?'[x] ':'[ ] ')+t).join('\n')}\nProgress/blockers: ${w.notes}\nEvidence: ${w.evidence}\nLearning: ${w.reflection}\nNext: ${state.weeks[state.weeks.indexOf(w)+1]?.title||'Maintenance'}`);break;case'edit-resources':modal('Edit resource library',`<form id="resource-form">${field('One per line: Title | https://URL','library-edit',state.resources.map(r=>r.title+' | '+r.url).join('\n'),true)}<button class="primary" type="submit">Save library</button><p id="edit-error" role="alert"></p></form>`);break;case'save-budget':state.budget={proMonths:Math.max(0,Math.min(12,Number($('pro-months').value)||0)),api:Math.max(0,Number($('api-budget').value)||0),reserve:Math.max(0,Number($('reserve-budget').value)||0)};save();render();toast('Budget updated');break;case'save-settings':if(!$('start-date').value||!$('project-title').value.trim()){toast('Title and date required');break}state.title=$('project-title').value.trim();state.start=$('start-date').value;save();render();toast('Settings saved');break;case'export2':exportJSON();break;case'snapshot2':snapshot();break}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('modal').hidden)closeModal();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.week-row')){e.preventDefault();openWeek(e.target.dataset.week)}});
+document.addEventListener('input',e=>{let el=e.target,w=getWeek(selected);if(el.id==='search'){query=el.value;$('results-count').textContent=filtered().length+' weekends';$('week-results').innerHTML=filtered().map(row).join('')||'<div class="card empty">No matches.</div>'}else if(el.dataset.field&&w){w[el.dataset.field]=el.value;save()}else if(el.id==='global-notes'){state.globalNotes=el.value;save()}});
+document.addEventListener('change',e=>{let el=e.target,w=getWeek(selected);if(el.id==='phase-filter'){phaseFilter=el.value;render()}else if(el.id==='status-filter'){statusFilter=el.value;render()}else if(el.id==='week-status'&&w){w.status=el.value;save();render()}else if(el.dataset.check!==undefined&&w){w.checks[Number(el.dataset.check)]=el.checked;save();render()}else if(el.dataset.q!==undefined&&w){w.answers[Number(el.dataset.q)]=Number(el.value);save();render()}else if(el.id==='practical-pass'&&w){w.practicalPass=el.checked;save()}});
+document.addEventListener('submit',e=>{if(e.target.id!=='week-edit-form'&&e.target.id!=='resource-form')return;e.preventDefault();try{if(e.target.id==='resource-form'){state.resources=parseResources($('library-edit').value);save();closeModal();render();toast('Library saved');return}let old=getWeek(e.target.dataset.id),w=old?structuredClone(old):newWeek();let v=id=>$(id).value;let n=Number(v('e-num'));if(!Number.isInteger(n)||n<0||state.weeks.some(a=>a.number===n&&a.id!==old?.id))throw Error('Use a unique nonnegative whole weekend number.');if(!v('e-title').trim())throw Error('Title required.');let tasks=v('e-tasks').split('\n').map(s=>s.trim()).filter(Boolean),quiz=JSON.parse(v('e-quiz'));if(!Array.isArray(quiz)||quiz.some(q=>typeof q.question!=='string'||!Array.isArray(q.options)||q.options.length<2||q.options.some(a=>typeof a!=='string')||!Number.isInteger(q.correct)||q.correct<0||q.correct>=q.options.length||typeof q.explanation!=='string'))throw Error('Quiz must be an array of {question, options, correct, explanation}.');let hours=Number(v('e-hours')),difficulty=Number(v('e-difficulty')),lo=Number(v('e-low')),hi=Number(v('e-high'));if(!(hours>0)||!(difficulty>=1&&difficulty<=5)||!(lo>=0&&hi>=lo))throw Error('Check hours, difficulty and budget range.');if(JSON.stringify(tasks)!==JSON.stringify(w.tasks))w.checks=[];if(JSON.stringify(quiz)!==JSON.stringify(w.quiz))w.answers={};Object.assign(w,{number:n,title:v('e-title').trim(),goal:v('e-goal'),phase:Number(v('e-phase')),date:v('e-date'),hours,difficulty,agent:v('e-agent'),apiLow:lo,apiHigh:hi,concepts:v('e-concepts'),tasks,github:v('e-github'),practical:v('e-practical'),acceptance:v('e-acceptance'),resources:parseResources(v('e-resources')),quiz});if(old)state.weeks[state.weeks.indexOf(old)]=w;else state.weeks.push(w);state.weeks.sort((a,b)=>a.number-b.number);save();closeModal();openWeek(w.id);toast('Weekend saved')}catch(err){$('edit-error').textContent=err.message}});
+render();
+</script></body></html>
